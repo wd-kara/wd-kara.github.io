@@ -26,13 +26,13 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .view{display:none;scroll-margin-top:100px;padding:clamp(36px,6vw,88px) clamp(18px,4vw,48px) 72px;max-width:1240px;margin:auto}.view.on{display:block}
 /* 메인: 하나만 */
 #home{max-width:none;padding:0;height:calc(100% - 68px);min-height:380px}
-#home h1{padding:0 calc(max(0px,(100vw - 1240px)/2) + clamp(18px,4vw,48px)) clamp(48px,9vh,96px);font-size:clamp(50px,11.4vw,176px);font-weight:900;line-height:1.08;letter-spacing:-.055em;text-wrap:balance}
+#home h1{padding:0 calc(max(0px,(100vw - 1240px)/2) + clamp(18px,4vw,48px)) clamp(48px,9vh,96px);font-size:clamp(36px,12vw,160px);font-weight:900;line-height:1.08;letter-spacing:-.055em;text-wrap:balance}
 #home.on{display:flex;align-items:flex-end}
 .lead{margin-top:20px;font-size:19px;max-width:32em;text-wrap:pretty}
 .name{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
 #company>h2{font-size:clamp(26px,3vw,36px);margin:clamp(60px,8vw,104px) 0 24px}
 .intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(28px,5vw,64px);font-size:19px}#company h1+.intro{margin-top:clamp(24px,4vw,44px)}
-.slogan{margin-top:clamp(64px,8vw,112px);background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(40px,7vw,96px) clamp(24px,5vw,72px)}.slogan p{font-size:clamp(34px,6.4vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1.12}.slogan p+p{margin-top:20px;font-size:19px;font-weight:500;letter-spacing:0}.name h3{margin:0 0 12px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-size:clamp(38px,6vw,72px)}.name p{max-width:28em}
+.slogan{margin-top:clamp(72px,10vw,136px)}.slogan p{font-size:clamp(34px,6.4vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1.12}.slogan p+p{margin-top:20px;font-size:19px;font-weight:500;letter-spacing:0}.name h3{margin:0 0 12px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-size:clamp(38px,6vw,72px)}.name p{max-width:28em}
 .work{margin:0;border-top:3px solid var(--ink)}.work div{display:grid;grid-template-columns:clamp(72px,16vw,200px) minmax(0,1fr);align-items:baseline;padding:22px 0;border-bottom:1px solid var(--sub)}.work dt{font-weight:800;font-size:22px}.work dd{margin:0;max-width:40em}.work b{display:block;font-size:19px;line-height:1.5;margin-bottom:4px}
 .app{--app:#0e7f50;margin-top:clamp(32px,5vw,56px);background:var(--app);color:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(26px,5vw,60px) clamp(22px,5vw,60px) 0}
 .app h2{font-size:clamp(34px,5vw,60px)}.app .say{font-size:20px;font-weight:600;margin:12px 0}
@@ -51,7 +51,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 <header><a class="logo" href="#home"><svg viewBox="0 -807 4917 906" fill="currentColor" role="img" aria-label="이너프이펙트"><path d="M741 -807H583V100H741ZM245 -746C104 -747 0 -620 0 -421C0 -219 104 -93 245 -93C383 -93 486 -219 486 -421C486 -620 383 -747 245 -746ZM245 -604C299 -605 336 -546 336 -421C336 -294 299 -236 245 -236C188 -236 151 -294 151 -421C151 -546 188 -605 245 -604ZM1520 -807H1364V-538H1139V-413H1364V100H1520ZM949 -712H793V-109H873C1001 -108 1148 -115 1294 -146L1279 -274C1165 -252 1053 -242 949 -239ZM2397 -129H1572V-1H2397ZM2334 -734H1631V-610H1745V-364H1636V-241H2330V-364H2218V-610H2334ZM1901 -364V-610H2063V-364ZM3190 -807H3032V100H3190ZM2694 -746C2553 -747 2449 -620 2449 -421C2449 -219 2553 -93 2694 -93C2832 -93 2935 -219 2935 -421C2935 -620 2832 -747 2694 -746ZM2694 -604C2748 -605 2785 -546 2785 -421C2785 -294 2748 -236 2694 -236C2636 -236 2600 -294 2600 -421C2600 -546 2636 -605 2694 -604ZM3672 -742H3259V-617H3303V-393H3242L3258 -266C3374 -266 3552 -269 3688 -294L3681 -408L3623 -403V-617H3672ZM4040 -807H3891V-249H4040ZM3862 -797H3717V-574H3652V-450H3717V-251H3862ZM4040 -217H3390V-93H3881V97H4040ZM3444 -395V-617H3484V-396ZM4831 -353H4343V-430H4804V-551H4343V-621H4826V-747H4184V-231H4831ZM4917 -126H4092V0H4917Z"/></svg></a><nav aria-label="메뉴"><a href="#company">우리</a><a href="#playground">놀이터</a><a href="#news">알림판</a><a href="#contact">쪽지</a></nav></header>
 
 <section class="view on" id="home">
-  <h1>충분하면 효과가 납니다</h1>
+  <h1>충분함이 만드는<br>긍정적인 변화</h1>
 </section>
 
 <section class="view" id="company">
