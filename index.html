@@ -1,10 +1,118 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이너프이펙트</title>
-<style>body{font:17px/1.7 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:720px;margin:0 auto;padding:64px 20px;color:#191C21;word-break:keep-all}h1{font-size:32px;margin:0 0 8px}a{color:#0F7A4C}</style></head>
+<meta name="description" content="이너프이펙트는 웹과 책, 앱을 만드는 디지털 콘텐츠 회사예요. 놀이터에서 만들고 있는 앱을 볼 수 있어요.">
+<meta property="og:title" content="이너프이펙트"><meta property="og:description" content="웹과 책, 앱을 만드는 디지털 콘텐츠 회사"><meta property="og:url" content="https://enougheffect.kr/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 고치는 법
+     메인: #home 의 h1 한 줄. 색: :root 의 값
+     화면: <section class="view" id="이름"> 하나가 화면 하나, 주소는 enougheffect.kr/#이름, 메뉴는 nav 에 한 줄
+     앱 추가: #playground 의 <article class="app"> 복사, --app 은 그 앱의 대표색
+     소식 추가: #news 의 <li> 를 맨 위에 복사. 사업자 정보: 등록 뒤 #company 의 주석 자리
+     올리기: tools/build-company-site.sh -->
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--sub:#5c5c5c;--hot:#e8431a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}p{margin:0}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.04em;line-height:1.15}h1{font-size:clamp(40px,7vw,84px)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;padding-inline:calc(max(0px,(100% - 1240px)/2) + clamp(18px,4vw,48px));background:var(--bg)}
+.logo{display:flex;align-items:center;min-height:44px}.logo svg{display:block;height:21px;width:auto}
+nav{display:flex;gap:clamp(13px,3vw,36px);white-space:nowrap}
+nav a{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;text-decoration:none}
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.view{display:none;scroll-margin-top:100px;padding:clamp(36px,6vw,88px) clamp(18px,4vw,48px) 72px;max-width:1240px;margin:auto}.view.on{display:block}
+/* 메인: 하나만 */
+#home{max-width:none;padding:0;height:calc(100% - 68px);min-height:380px}
+#home h1{padding:0 calc(max(0px,(100vw - 1240px)/2) + clamp(18px,4vw,48px)) clamp(48px,9vh,96px);font-size:clamp(50px,11.4vw,176px);font-weight:900;line-height:1.08;letter-spacing:-.055em;text-wrap:balance}
+#home.on{display:flex;align-items:flex-end}
+.lead{margin-top:20px;font-size:19px;max-width:32em;text-wrap:pretty}
+.name{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
+#company>h2{font-size:clamp(26px,3vw,36px);margin:clamp(60px,8vw,104px) 0 24px}
+.intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(28px,5vw,64px);font-size:19px}#company h1+.intro{margin-top:clamp(24px,4vw,44px)}
+.slogan{margin-top:clamp(64px,8vw,112px);background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(40px,7vw,96px) clamp(24px,5vw,72px)}.slogan p{font-size:clamp(34px,6.4vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1.12}.slogan p+p{margin-top:20px;font-size:19px;font-weight:500;letter-spacing:0}.name h3{margin:0 0 12px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-size:clamp(38px,6vw,72px)}.name p{max-width:28em}
+.work{margin:0;border-top:3px solid var(--ink)}.work div{display:grid;grid-template-columns:clamp(72px,16vw,200px) minmax(0,1fr);align-items:baseline;padding:22px 0;border-bottom:1px solid var(--sub)}.work dt{font-weight:800;font-size:22px}.work dd{margin:0;max-width:40em}.work b{display:block;font-size:19px;line-height:1.5;margin-bottom:4px}
+.app{--app:#0e7f50;margin-top:clamp(32px,5vw,56px);background:var(--app);color:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(26px,5vw,60px) clamp(22px,5vw,60px) 0}
+.app h2{font-size:clamp(34px,5vw,60px)}.app .say{font-size:20px;font-weight:600;margin:12px 0}
+.app .now{margin-top:22px;font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 clamp(28px,5vw,60px)}.go a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.go a:first-child{background:#fff;color:#0b5c39;text-decoration:none;padding:0 24px;border-radius:12px}
+.app img{align-self:end;justify-self:center;width:min(100%,330px);border:8px solid #0a2418;border-bottom:0;border-radius:36px 36px 0 0}
+#news ul{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;border-top:3px solid var(--ink)}
+#news li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--sub)}
+#news time,#news p{color:var(--sub)}#news b{font-size:20px;line-height:1.45}
+.mail{display:inline-block;margin-top:30px;font-size:clamp(23px,5vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1.25}
+@media(max-width:720px){.intro,.name{grid-template-columns:minmax(0,1fr)}#company h1{font-size:34px}.app{grid-template-columns:minmax(0,1fr)}.go{margin-bottom:6px}.app img{width:min(80%,290px)}#news li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){header{gap:10px}.logo svg{height:18px}nav{gap:11px}nav a{font-size:15px}}
+</style></head>
 <body>
-<h1>이너프이펙트</h1>
-<p>회사 소개 페이지를 준비하고 있어요.</p>
-<p><a href="yeolgong/">열공노트</a>: 틀린 유형부터 다시 푸는 문제은행 앱</p>
-<p>문의: <a href="mailto:enougheffect.hq@gmail.com">enougheffect.hq@gmail.com</a></p>
+<header><a class="logo" href="#home"><svg viewBox="0 -807 4917 906" fill="currentColor" role="img" aria-label="이너프이펙트"><path d="M741 -807H583V100H741ZM245 -746C104 -747 0 -620 0 -421C0 -219 104 -93 245 -93C383 -93 486 -219 486 -421C486 -620 383 -747 245 -746ZM245 -604C299 -605 336 -546 336 -421C336 -294 299 -236 245 -236C188 -236 151 -294 151 -421C151 -546 188 -605 245 -604ZM1520 -807H1364V-538H1139V-413H1364V100H1520ZM949 -712H793V-109H873C1001 -108 1148 -115 1294 -146L1279 -274C1165 -252 1053 -242 949 -239ZM2397 -129H1572V-1H2397ZM2334 -734H1631V-610H1745V-364H1636V-241H2330V-364H2218V-610H2334ZM1901 -364V-610H2063V-364ZM3190 -807H3032V100H3190ZM2694 -746C2553 -747 2449 -620 2449 -421C2449 -219 2553 -93 2694 -93C2832 -93 2935 -219 2935 -421C2935 -620 2832 -747 2694 -746ZM2694 -604C2748 -605 2785 -546 2785 -421C2785 -294 2748 -236 2694 -236C2636 -236 2600 -294 2600 -421C2600 -546 2636 -605 2694 -604ZM3672 -742H3259V-617H3303V-393H3242L3258 -266C3374 -266 3552 -269 3688 -294L3681 -408L3623 -403V-617H3672ZM4040 -807H3891V-249H4040ZM3862 -797H3717V-574H3652V-450H3717V-251H3862ZM4040 -217H3390V-93H3881V97H4040ZM3444 -395V-617H3484V-396ZM4831 -353H4343V-430H4804V-551H4343V-621H4826V-747H4184V-231H4831ZM4917 -126H4092V0H4917Z"/></svg></a><nav aria-label="메뉴"><a href="#company">우리</a><a href="#playground">놀이터</a><a href="#news">알림판</a><a href="#contact">쪽지</a></nav></header>
+
+<section class="view on" id="home">
+  <h1>충분하면 효과가 납니다</h1>
+</section>
+
+<section class="view" id="company">
+  <h1>웹과 책, 앱을 만드는<br>디지털 콘텐츠 회사</h1>
+  <div class="intro">
+    <p>이너프이펙트는 디자인과 콘텐츠, 기술을 연결하여 사람과 비즈니스에 필요한 디지털 경험을 만드는 크리에이티브 기업입니다.</p>
+    <p>웹사이트와 쇼핑몰, 랜딩페이지의 기획·디자인·개발부터 디지털 출판, 교육 콘텐츠, 애플리케이션까지 다양한 영역에서 실용적이고 완성도 높은 결과물을 추구합니다.</p>
+  </div>
+
+  <h2>이름에 담은 뜻</h2>
+  <div class="name">
+    <div><h3 lang="en">Enough</h3><p>넘치지도 모자라지도 않게 채워진 충족감입니다. 필요한 것을 충분히 담는다는 약속이기도 합니다.</p></div>
+    <div><h3 lang="en">Effect</h3><p>콘텐츠와 디자인, 서비스가 사람에게 만드는 긍정적인 영향과 변화입니다.</p></div>
+  </div>
+
+  <h2>하는 일</h2>
+  <dl class="work">
+    <div><dt>웹</dt><dd><b>홈페이지, 쇼핑몰, 랜딩페이지</b>기획과 디자인, 개발을 한 번에 진행합니다. 아임웹, 워드프레스, 카페24를 활용하고 만든 뒤의 유지보수와 업데이트까지 살핍니다.</dd></div>
+    <div><dt>앱</dt><dd><b>학습 앱과 교육 도구</b>틀린 유형부터 다시 푸는 문제은행 앱 <a href="#playground">열공노트</a>를 개발하고 있습니다.</dd></div>
+    <div><dt>교육</dt><dd><b>학습 교재, 워크시트, 디지털 교육 콘텐츠</b>배우는 사람이 바로 활용할 수 있는 자료를 만듭니다.</dd></div>
+    <div><dt>출판</dt><dd><b>어린이 동화책, 자기계발·어학 전자책 (준비 중)</b>오래 두고 읽을 수 있는 이야기와 지식을 책으로 준비하고 있습니다.</dd></div>
+  </dl>
+
+  <h2>일하는 마음</h2>
+  <div class="intro">
+    <p>우리는 복잡함을 더하기보다 필요한 것을 명확하게 만듭니다. 디자인과 기술, 콘텐츠를 통해 일상에 충분한 가치를 전달합니다.</p>
+    <p>본질에 집중해 더 나은 경험을 만들며, 그 경험이 의미 있는 변화로 이어지도록 합니다.</p>
+  </div>
+
+  <div class="slogan"><p>충분한 가치,<br>의미 있는 변화.</p><p lang="en">Enough to make a difference.</p></div>
+  <!-- 사업자 등록 뒤: 대표자, 사업자등록번호, 주소 -->
+</section>
+
+<section class="view" id="playground">
+  <h1>놀이터</h1><p class="lead">개발하고 있는 앱을 모아 둔 곳이에요.</p>
+  <article class="app"><div>
+    <h2>열공노트</h2><p class="say">틀린 유형부터 다시 푸는 문제은행</p>
+    <p>교재로 학습카드를 만들어 문제를 풀고, 자주 틀리는 유형은 벼락치기 10문제와 유형별 이론으로 다시 공부하는 앱이에요.</p>
+    <p class="now">안드로이드 앱 출시 준비 중</p>
+    <div class="go"><a href="yeolgong/">열공노트 보기</a><a href="yeolgong/guide.html">교재 만들기 안내서</a></div>
+  </div><img src="img/yeolgong-home.webp" width="560" height="1011" alt="열공노트 홈 화면. 학습카드의 진행률과 이어서 학습, 벼락치기 10문제, 유형별 이론학습 버튼이 보여요."></article>
+</section>
+
+<section class="view" id="news">
+  <h1>알림판</h1>
+  <ul><li><time datetime="2026-12">2026년 12월</time><div><b>열공노트 테스터를 곧 모집해요</b><p>안드로이드 앱을 먼저 써 보고 의견을 들려주실 분을 찾을 예정이에요.</p></div></li></ul>
+</section>
+
+<section class="view" id="contact">
+  <h1>쪽지</h1><p class="lead">개발, 교재 제휴, 광고, 앱 사용 문의를 메일로 받아요.</p>
+  <a class="mail" href="mailto:enougheffect.hq@gmail.com">enougheffect.hq<wbr>@gmail.com</a>
+</section>
+
+<script>
+{ // 화면 바꾸기
+const views=[...document.querySelectorAll('.view')];
+const show=()=>{const v=views.find(x=>'#'+x.id===location.hash)||views[0];
+  views.forEach(x=>x.classList.toggle('on',x===v));
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}
+</script>
 </body></html>
