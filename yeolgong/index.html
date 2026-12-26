@@ -1,12 +1,131 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>열공노트</title>
-<style>body{font:16px/1.7 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:720px;margin:0 auto;padding:32px 20px;color:#191C21;word-break:keep-all}h1{font-size:26px}h2{font-size:19px;margin-top:28px}a{color:#0F7A4C}li{margin:4px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #D9DEE5;padding:8px;text-align:left;vertical-align:top}th{background:#F1F7F4}</style></head>
+<meta name="description" content="열공노트는 틀린 유형부터 다시 푸는 시험 공부용 문제은행 앱이에요. 안드로이드 출시를 준비하고 있어요.">
+<meta property="og:title" content="열공노트"><meta property="og:description" content="틀린 유형부터 다시 푸는 문제은행 앱"><meta property="og:url" content="https://enougheffect.kr/yeolgong/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 고치는 법
+     앱 화면 그림: node tools/make-store-assets.js --site → site/intro/*.webp
+     맛보기 문제: 맨 아래 스크립트의 TYPES (유형마다 문제 2개, 맨 앞 보기가 정답이고 화면에서는 섞여요)
+     초록은 버튼·링크·작은 강조에만, 넓은 면은 흰색과 --soft 회색 (12/26 결정)
+     꼭 남길 것: 앱 이름, 하는 일, 구글 드라이브를 쓰는 이유, 개인정보처리방침 링크 (구글 로그인 심사에 이 주소를 써요) -->
+<style>
+:root{color-scheme:light;--ink:#191c21;--sub:#5b6270;--line:#e1e4e8;--soft:#f5f6f8;--green:#0c7a4b;--field:#0e7f50;--red:#c92331;--gap:clamp(18px,4vw,48px)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+a{color:var(--green);text-underline-offset:4px}p{margin:0}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.1}h1 span{display:inline-block}h2{font-size:clamp(29px,4vw,46px)}h3{font-size:clamp(23px,2.6vw,30px)}
+.in{max-width:1240px;margin:auto;padding-inline:var(--gap)}.sub{color:var(--sub)}.note{font-size:15px;color:var(--sub)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
+header{position:sticky;top:0;z-index:5;background:#fff}
+header a{display:flex;align-items:center;min-height:44px;gap:9px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
+.logo{font-size:20px!important;font-weight:800!important;letter-spacing:-.03em}.logo svg{width:32px;height:32px}
+nav{display:flex;gap:clamp(14px,3vw,34px)}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.65;max-width:29em;margin-top:22px;text-wrap:pretty}
+.state{margin-top:18px;font-weight:600;font-size:16px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:28px}
+.go a{display:inline-flex;align-items:center;min-height:52px;font-weight:700}
+.go .btn{padding:0 26px;border-radius:14px;background:var(--field);color:#fff;text-decoration:none}
+.phone{width:100%;max-width:330px;border:8px solid #1d2126;border-radius:40px;background:#f5f6f8}
+section{padding-block:clamp(64px,9vw,128px)}.grey{background:var(--soft)}
+/* 첫 화면에서 풀어 보기 */
+.hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+.hero{padding-block:clamp(28px,4vw,64px) clamp(56px,7vw,104px)}
+.quiz{background:var(--soft);border-radius:28px;padding:clamp(20px,2.6vw,34px);min-height:510px;display:flex;flex-direction:column}
+.quiz .top{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;color:var(--sub)}
+.quiz .bar{display:grid;grid-auto-flow:column;gap:6px;margin:12px 0 22px}.quiz .bar i{height:5px;border-radius:3px;background:#dcdfe4}.quiz .bar .now{background:var(--ink)}.quiz .bar .ok{background:var(--field)}.quiz .bar .no{background:var(--red)}
+.quiz .q{font-size:20px;font-weight:700;line-height:1.45;letter-spacing:-.02em;margin-bottom:16px}
+.quiz .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin-bottom:8px;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;line-height:1.4}
+.quiz .opt b{flex:none;width:26px;height:26px;border-radius:50%;background:#eceef2;display:grid;place-items:center;font-size:14px}
+.quiz .opt.ok{border-color:var(--field);box-shadow:inset 0 0 0 1px var(--field)}.quiz .opt.ok b{background:var(--field);color:#fff}.quiz .opt.no{border-color:var(--red)}.quiz .opt.no b{background:var(--red);color:#fff}
+.quiz .opt em{margin-left:auto;font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}.quiz .ok em{color:var(--green)}.quiz .no em{color:var(--red)}
+.quiz .why{margin-top:8px;font-size:16px;line-height:1.6}
+.quiz .why{padding-bottom:20px}.quiz .next{margin-top:auto;min-height:54px;border:0;border-radius:14px;background:var(--field);color:#fff;font-weight:700}
+.quiz ul{list-style:none;padding:0;margin:14px 0 18px}.quiz li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.quiz li b{font-size:18px}.quiz li span{font-weight:700}.quiz li small{grid-column:1/-1;font-size:15px;color:var(--sub)}.quiz .g{color:var(--green)}.quiz .r{color:var(--red)}
+#feature{padding-top:clamp(24px,4vw,56px)}.rows{display:grid;gap:clamp(72px,9vw,128px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px);align-items:center}
+.row p{margin-top:16px;max-width:30em}.row .note{margin-top:12px}
+.pic{background:var(--soft);border-radius:32px;padding:clamp(28px,4vw,56px) 24px 0;height:clamp(400px,42vw,540px);overflow:hidden;display:flex;justify-content:center;gap:22px}
+.pic .phone{align-self:start;max-width:300px}
+.row:nth-child(even) .pic{order:-1}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
+.cols div{border-top:3px solid var(--ink);padding-top:18px}.cols b{font-size:21px;letter-spacing:-.02em}.cols p{margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,96px)}.two p+p{margin-top:16px}
+.end h2{font-size:clamp(34px,6vw,76px);line-height:1.12}.end .lead{margin-top:26px}
+footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:15.5px}footer .in{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}footer a:hover{text-decoration:underline}footer .me{margin-left:auto}
+[hidden]{display:none!important}
+@media(max-width:820px){.hero .in,.row,.two,.cols{grid-template-columns:minmax(0,1fr)}.quiz{min-height:500px}.row .pic{order:0!important}.pic{height:430px}.cols{gap:30px}footer .me{margin-left:0}}
+@media(max-width:560px){nav a:nth-child(n+3){display:none}.pic .phone+.phone{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
 <body>
-<h1>열공노트</h1>
-<p>시험 공부용 문제은행 앱이에요. 교재로 학습카드를 만들어 문제를 풀고, 틀린 유형을 다시 풀고, 유형 이론을 읽거나 들을 수 있어요.</p>
-<p>구글 로그인은 선택이에요. 로그인하면 학습 기록이 사용자 본인의 구글 드라이브 '열공노트' 폴더에 저장되어 다른 기기에서도 이어서 공부할 수 있어요. 열공노트는 직접 만든 파일에만 접근해요.</p>
-<p><a href="guide.html">교재 만들기 안내서</a></p>
-<p>문의: <a href="mailto:enougheffect.hq@gmail.com">enougheffect.hq@gmail.com</a></p>
-<p><a href="./">열공노트</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">서비스 약관</a> · <a href="delete-account.html">계정·데이터 삭제</a></p>
+<header><div class="in"><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#12985F"/><circle cx="11.5" cy="12" r="5" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 8v12.5a3 3 0 0 0 3 3h5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>열공노트</a>
+<nav aria-label="메뉴"><a href="#feature">기능</a><a href="#book">교재</a><a href="#record">기록 저장</a><a href="#partner">교재 제휴</a></nav></div></header>
+<main id="top">
+
+<section class="hero"><div class="in">
+  <div><h1><span>틀린 유형부터</span> <span>다시 푸는 문제은행</span></h1>
+  <p class="lead">열공노트는 시험 공부용 문제은행 앱이에요. 문제를 풀면 자주 틀리는 유형을 찾아, 맞힐 때까지 다시 내 줘요.</p>
+  <p class="state">안드로이드 출시 준비 중, 테스터 모집 중</p>
+  <div class="go"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfyb_BCT_i8HxpliQ2dBInHN1mEZVtA7XSGT33s-vdKgPNeew/viewform">테스터 신청하기</a><a href="#feature">기능 보기</a></div></div>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<section id="feature"><div class="in rows">
+  <div class="row"><div><h2>벼락치기 10문제</h2><p>유형마다 한 문제씩, 한 판에 열 문제를 풀어요. 최근에 많이 틀린 유형이 먼저 나와요.</p><p>맞힌 유형은 빠지고, 틀린 유형은 다음 판에 다른 문제로 다시 나와요.</p></div><div class="pic"><img class="phone" src="intro/cram.webp" width="720" height="1440" alt="벼락치기 결과 화면. 통과한 유형과 다음 판에 또 나올 유형이 보여요."></div></div>
+  <div class="row"><div><h2>읽고, 듣는 유형 이론</h2><p>유형마다 정리된 이론을 읽어요. 헤드폰 버튼을 누르면 소리로 읽어 주고, 휴대폰 화면을 꺼도 이어져요.</p><p>속도는 0.8배부터 2배까지, 꺼짐 타이머도 있어요.</p><p class="note">유형 이론이 들어 있는 교재에서 쓸 수 있어요.</p></div><div class="pic"><img class="phone" src="intro/listen.webp" width="720" height="1440" alt="유형별 이론학습 화면. 아래에 읽어주기 조작 버튼이 있어요." loading="lazy"></div></div>
+  <div class="row"><div><h2>시간을 재는 모의고사</h2><p>실전과 하프 중에 골라요. 이 문제에 쓴 시간과 남은 시간이 함께 보여요.</p><p>채점하면 과목별 점수와 틀린 유형이 나오고, 틀린 문제는 벼락치기에 반영돼요.</p></div><div class="pic"><img class="phone" src="intro/mock.webp" width="720" height="1440" alt="모의고사 풀이 화면. 문제 시간과 남은 시간이 보여요." loading="lazy"><img class="phone" src="intro/result.webp" width="720" height="1440" alt="모의고사 채점 결과 화면. 평균 점수와 틀린 유형이 보여요." loading="lazy"></div></div>
+  <div class="row"><div><h2>멈춘 문제부터 이어서</h2><p>시험과 교재를 골라 학습카드를 만들어요. 몇 회독째인지, 어디까지 풀었는지, 정답률은 얼마인지 카드에 남아요.</p><p>[이어서 학습]을 누르면 멈춘 문제에서 바로 시작해요.</p></div><div class="pic"><img class="phone" src="intro/home.webp" width="720" height="1440" alt="홈 화면. 학습카드의 진행률과 이어서 학습 버튼이 보여요." loading="lazy"></div></div>
+</div></section>
+
+<section class="grey" id="book"><div class="in"><h2>교재는 세 가지 방법으로 넣어요</h2>
+  <div class="cols">
+    <div><b>열공노트 교재 받기</b><p>열공노트가 만든 교재를 앱에서 받아요. 구글 로그인이 필요해요.</p></div>
+    <div><b>내 파일 올리기</b><p>엑셀 양식에 문제를 적어 올려요. 그림이 있으면 그림까지 압축(zip) 파일 하나로 올려요. 로그인하지 않아도 돼요.</p></div>
+    <div><b>구글 시트 연결</b><p>링크로 공유한 구글 시트의 주소를 붙여 넣으면 문제를 가져와요. 유형 이론과 그림은 파일로 올릴 때만 들어가요.</p></div>
+  </div>
+  <div class="go"><a href="guide.html">교재 만들기 안내서</a></div>
+</div></section>
+
+<section id="record"><div class="in two"><h2>공부 기록은 내 구글 드라이브에</h2><div>
+  <p>구글로 로그인하면 학습 기록과 학습카드, 직접 넣은 교재가 내 구글 드라이브의 열공노트 폴더에 저장돼요. 휴대폰을 바꿔도 이어서 공부할 수 있어요.</p>
+  <p>열공노트는 직접 만든 파일에만 접근해요. 드라이브에 있는 다른 파일은 볼 수 없어요. 로그인하지 않으면 기록은 그 휴대폰에만 남아요.</p>
+  <p><a href="privacy.html">개인정보처리방침</a></p></div></div></section>
+
+<section class="grey" id="partner"><div class="in two"><h2>학원, 출판사, 저자와 함께할 교재를 찾아요</h2><div>
+  <p>가지고 계신 문제와 해설을 열공노트에서 풀 수 있는 교재로 만드는 일을 준비하고 있어요. 교재 이름과 문항 수를 적어 메일로 보내 주세요.</p>
+  <p><a href="mailto:enougheffect.hq@gmail.com?subject=열공노트%20교재%20제휴%20문의">enougheffect.hq@gmail.com</a></p></div></div></section>
+
+<section class="end"><div class="in"><h2>나를 알고 문제를 알면,<br>문제가 보인다.</h2>
+  <p class="lead">안드로이드 앱을 14일 동안 먼저 써 보고 의견을 들려주실 테스터를 모집해요. 궁금한 점은 메일로 물어보세요.</p>
+  <div class="go"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfyb_BCT_i8HxpliQ2dBInHN1mEZVtA7XSGT33s-vdKgPNeew/viewform">테스터 신청하기</a><a href="mailto:enougheffect.hq@gmail.com">enougheffect.hq@gmail.com</a></div></div></section>
+</main>
+<footer><div class="in"><a href="guide.html">교재 만들기 안내서</a><a href="privacy.html"><b>개인정보처리방침</b></a><a href="terms.html">서비스 약관</a><a href="delete-account.html">계정·데이터 삭제</a><a class="me" href="../">만든 곳 이너프이펙트</a></div></footer>
+
+<script>
+{ // 맛보기: 앱의 벼락치기 규칙을 3유형으로 줄인 것. 맞힌 유형은 빠지고, 틀린 유형은 다음 판에 다른 문제로 먼저 나와요
+const TYPES=[
+ ['구석기 시대의 생활',[['구석기 시대의 모습으로 옳은 것은?',['동굴이나 막집에 살았다','빗살무늬 토기를 만들었다','고인돌을 세웠다','철제 농기구를 썼다'],'구석기 사람들은 먹을 것을 찾아 옮겨 다니며 동굴이나 막집에 살았어요.'],['주먹도끼를 처음 쓰던 시대는?',['구석기 시대','신석기 시대','청동기 시대','철기 시대'],'주먹도끼는 돌을 깨뜨려 만든 구석기 시대의 뗀석기예요.']]],
+ ['삼국의 발전',[['고구려 장수왕이 한 일은?',['평양으로 도읍을 옮겼다','태학을 세웠다','불교를 받아들였다','대가야를 정복했다'],'장수왕은 427년에 도읍을 국내성에서 평양으로 옮겼어요.'],['신라에서 불교를 공인한 왕은?',['법흥왕','지증왕','진흥왕','선덕 여왕'],'법흥왕은 율령을 반포하고 불교를 공인했어요.']]],
+ ['조선 전기의 문화',[['세종 때의 일로 옳은 것은?',['훈민정음을 만들었다','경국대전을 완성했다','대동법을 시행했다','탕평비를 세웠다'],'훈민정음은 세종 때 만들어 1446년에 반포했어요.'],['조선에서 집현전을 키워 학문을 연구하게 한 왕은?',['세종','태조','성종','정조'],'세종은 집현전 학자들과 여러 책을 펴냈어요.']]]];
+const box=document.getElementById('quiz'),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let list,turn,at,log;
+const start=(l,n)=>{list=l;turn=n;at=0;log=[];ask()};
+const head=t=>{const h=el('div','top'),b=el('div','bar');h.append(el('span','',t),el('span','',turn+1+'판째'));list.forEach((_,i)=>b.append(el('i',log[i]===undefined?(i===at?'now':''):log[i]?'ok':'no')));box.replaceChildren(h,b)};
+const ask=()=>{head('벼락치기 맛보기');const [name,qs]=TYPES[list[at]],[q,o,why]=qs[turn%qs.length],shift=(at*2+turn+1)%4,ord=o.map((_,i)=>(i+shift)%4);
+  box.append(el('p','note','유형: '+name),el('p','q',q));
+  const bs=ord.map((k,i)=>{const b=el('button','opt');b.type='button';b.append(el('b','',i+1),el('span','',o[k]));b.onclick=()=>{log[at]=k===0;head('벼락치기 맛보기');
+    bs.forEach((x,j)=>{x.onclick=null;x.disabled=true;x.style.color='inherit';if(ord[j]===0){x.classList.add('ok');x.append(el('em','','정답'))}else if(x===b){x.classList.add('no');x.append(el('em','','내 답'))}});
+    const n=el('button','next',at<list.length-1?'다음 문제':'결과 보기');n.type='button';n.onclick=()=>{at++;at<list.length?ask():done()};
+    box.append(el('p','note','유형: '+name),el('p','q',q),...bs,el('p','why',why),n);n.focus({preventScroll:true})};return b});
+  box.append(...bs)};
+const done=()=>{head('이번 판 결과');const u=el('ul'),miss=list.filter((_,i)=>!log[i]);
+  list.forEach((t,i)=>{const l=el('li');l.append(el('b','',TYPES[t][0]),el('span',log[i]?'g':'r',log[i]?'맞힘':'틀림'),el('small','',log[i]?'이번 바퀴에서 빠져요':'다음 판에 다른 문제로 다시 나와요'));u.append(l)});
+  const n=el('button','next',miss.length?'틀린 유형 다시 풀기':'처음부터 다시 풀기');n.type='button';n.onclick=()=>miss.length?start(miss,turn+1):start([0,1,2],0);
+  box.append(el('p','q',miss.length?`다시 풀 유형이 ${miss.length}개 남았어요`:'모든 유형을 맞혔어요'),u,el('p','why','앱에서는 교재에 있는 모든 유형으로 한 판에 10문제씩 풀어요.'),n);n.focus({preventScroll:true})};
+start([0,1,2],0);
+}
+</script>
 </body></html>
