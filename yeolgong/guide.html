@@ -6,9 +6,9 @@
 <!-- 고치는 법: 장(section)을 넣거나 빼면 책갈피 메뉴는 저절로 바뀌어요. section의 id = 주소, data-tab = 메뉴 이름, h3의 id = 작은 메뉴.
      앱 화면 그림은 tools/make-guide-img.js 로 다시 만들어요 (site/guide/). 공지·제휴문의 페이지가 생기면 .site 안에 링크를 넣으면 돼요. -->
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#191c21,#eceef1);--sub:light-dark(#5b6270,#a7aeb9);--line:light-dark(#e1e4e8,#2d3138);--soft:light-dark(#f5f6f8,#1c1f24);--green:light-dark(#0c7a4b,#52c994);--field:#0e7f50;--red:light-dark(#c92331,#ff8088);--pink:light-dark(#fdeced,#381c1f);--edge:light-dark(#c9ced6,#454b55)}
+:root{color-scheme:light;--bg:#fff;--ink:#191c21;--sub:#5b6270;--line:#e1e4e8;--soft:#f5f6f8;--green:#0c7a4b;--field:#0e7f50;--red:#c92331;--pink:#fdeced;--edge:#c9ced6}
 /* 초록(--green 글자, --field 채움)은 버튼·링크·현재 메뉴·작은 강조에만. 넓은 면은 흰색과 --soft 회색 (12/26 결정) */
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
