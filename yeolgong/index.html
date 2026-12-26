@@ -33,6 +33,7 @@ section{padding-block:clamp(64px,9vw,128px)}.grey{background:var(--soft)}
 /* 첫 화면에서 풀어 보기 */
 .hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
 .hero{padding-block:clamp(28px,4vw,64px) clamp(56px,7vw,104px)}
+.try h2{font-size:clamp(25px,2.4vw,30px)}.try>p{margin:8px 0 18px;color:var(--sub)}
 .quiz{background:var(--soft);border-radius:28px;padding:clamp(20px,2.6vw,34px);min-height:510px;display:flex;flex-direction:column}
 .quiz .top{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;color:var(--sub)}
 .quiz .bar{display:grid;grid-auto-flow:column;gap:6px;margin:12px 0 22px}.quiz .bar i{height:5px;border-radius:3px;background:#dcdfe4}.quiz .bar .now{background:var(--ink)}.quiz .bar .ok{background:var(--field)}.quiz .bar .no{background:var(--red)}
@@ -70,7 +71,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:15.5px}foo
   <p class="lead">열공노트는 시험 공부용 문제은행 앱이에요. 문제를 풀면 자주 틀리는 유형을 찾아, 맞힐 때까지 다시 내 줘요.</p>
   <p class="state">안드로이드 출시 준비 중, 테스터 모집 중</p>
   <div class="go"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfyb_BCT_i8HxpliQ2dBInHN1mEZVtA7XSGT33s-vdKgPNeew/viewform">테스터 신청하기</a><a href="#feature">기능 보기</a></div></div>
+  <div class="try"><h2>직접 풀어 보세요</h2><p>틀린 유형은 다음 판에 다른 문제로 다시 나와요.</p>
   <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
 </div></section>
 
 <section id="feature"><div class="in rows">
