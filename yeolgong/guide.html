@@ -6,35 +6,35 @@
 <!-- 고치는 법: 장(section)을 넣거나 빼면 책갈피 메뉴는 저절로 바뀌어요. section의 id = 주소, data-tab = 메뉴 이름, h3의 id = 작은 메뉴.
      앱 화면 그림은 tools/make-guide-img.js 로 다시 만들어요 (site/guide/). 공지·제휴문의 페이지가 생기면 .site 안에 링크를 넣으면 돼요. -->
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1613);--ink:light-dark(#17211c,#e8efeb);--sub:light-dark(#54625b,#a3b1aa);--line:light-dark(#d9e2dd,#2a3731);--mint:light-dark(#e8f6ef,#16291f);--green:light-dark(#0c7a4b,#52c994);--field:#0e7f50;--red:light-dark(#c92331,#ff8088);--pink:light-dark(#fdeced,#381c1f);--card:light-dark(#fff,#151e1a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#191c21,#eceef1);--sub:light-dark(#5b6270,#a7aeb9);--line:light-dark(#e1e4e8,#2d3138);--soft:light-dark(#f5f6f8,#1c1f24);--green:light-dark(#0c7a4b,#52c994);--field:#0e7f50;--red:light-dark(#c92331,#ff8088);--pink:light-dark(#fdeced,#381c1f);--edge:light-dark(#c9ced6,#454b55)}
+/* 초록(--green 글자, --field 채움)은 버튼·링크·현재 메뉴·작은 강조에만. 넓은 면은 흰색과 --soft 회색 (12/26 결정) */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
 a{color:var(--green);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.site{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:60px;padding:0 20px;background:var(--field);color:#fff}
-.site svg{width:32px;height:32px}.site b{font-size:18px;letter-spacing:-.02em}.site a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
-#menu{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1.5px solid #ffffff90;border-radius:10px;background:none;color:#fff;font-weight:600;font-size:15px;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:60px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.site svg{width:32px;height:32px}.site b{font-size:18px;letter-spacing:-.02em}.site a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+#menu{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:10px;background:none;color:var(--ink);font-weight:600;font-size:15px;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrap{display:grid;grid-template-columns:264px minmax(0,1fr)}
 /* 책갈피 메뉴 */
-#nav{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;padding:22px 0 30px;background:var(--mint)}
+#nav{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;padding:22px 0 30px;background:var(--bg);border-right:1px solid var(--line)}
 #nav ol{list-style:none;margin:0;padding:0}
 #nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
-#nav>ol>li>a{width:calc(100% - 34px);margin-bottom:5px;padding:6px 26px 6px 20px;background:var(--card);font-weight:600;font-size:15.5px;line-height:1.35;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%)}
+#nav>ol>li>a{width:calc(100% - 34px);margin-bottom:5px;padding:6px 26px 6px 20px;background:var(--soft);font-weight:600;font-size:15.5px;line-height:1.35;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%)}
 #nav>ol>li.on>a{width:calc(100% - 10px);background:var(--field);color:#fff}
 #nav ol ol{display:none;padding:2px 0 10px}#nav li.on ol{display:block}
 #nav ol ol a{min-height:38px;padding:4px 16px 4px 32px;font-size:14.5px;line-height:1.4;color:var(--sub)}#nav ol ol a.on{color:var(--green);font-weight:700}
 #veil{display:none}
 /* 본문 */
-.hero{background:var(--field);color:#fff;padding:48px clamp(18px,4vw,56px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;overflow:hidden}
+.hero{background:var(--soft);padding:48px clamp(18px,4vw,56px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;overflow:hidden}
 .hero h1{font-size:clamp(34px,4.4vw,52px);line-height:1.12;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
-.hero p{margin:0 0 14px;max-width:32em}.hero small{display:block;font-size:14px;opacity:.9;padding-bottom:36px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px;border:0;background:#fff;color:#0b6b42;font-weight:700;text-decoration:none;margin:6px 0 16px}
-.btn.g{background:var(--field);color:#fff}
+.hero p{margin:0 0 14px;max-width:32em}.hero small{display:block;font-size:14px;color:var(--sub);padding-bottom:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:12px;border:0;background:var(--field);color:#fff;font-weight:700;text-decoration:none;margin:6px 0 16px}
 .scene{position:relative;min-height:400px}
 .scene .xl{position:absolute;left:0;top:10px;width:78%;transform:rotate(-3deg)}
-.scene img{position:absolute;right:0;top:64px;width:min(56%,270px);border-radius:22px;border:7px solid #0a2418;box-shadow:0 18px 0 -8px #075c39}
+.scene img{position:absolute;right:0;top:64px;width:min(56%,270px);border-radius:22px;border:7px solid #1d2126;box-shadow:0 14px 34px #0002}
 main section{padding:56px clamp(18px,4vw,56px) 44px;border-top:1px solid var(--line)}
 main section>*{max-width:940px}
 h2{font-size:clamp(27px,3.2vw,36px);line-height:1.2;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
@@ -42,15 +42,15 @@ h3{font-size:21px;line-height:1.35;letter-spacing:-.02em;margin:44px 0 10px;scro
 h4{font-size:17px;margin:22px 0 6px}
 p,ul,ol{margin:0 0 14px}main p,main li{max-width:44em}main ul,main ol{padding-left:1.25em}main li{margin:5px 0}
 b.k{color:var(--green)}
-code{font:600 .93em ui-monospace,Menlo,Consolas,"Pretendard Variable",monospace;background:var(--mint);padding:2px 6px;border-radius:5px;white-space:nowrap}
+code{font:600 .93em ui-monospace,Menlo,Consolas,"Pretendard Variable",monospace;background:var(--soft);padding:2px 6px;border-radius:5px;white-space:nowrap}
 .scroll{overflow-x:auto;margin:14px 0 20px}
 table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.55}
-th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--green);white-space:nowrap}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--edge);white-space:nowrap}
 tbody th{font-weight:700;width:8.5em}
 /* 엑셀 모양 표 */
-.xl{background:#fff;color:#17211c;border:1px solid #b9c7c0;border-radius:8px;overflow:hidden;font-size:14px}
-.xl .in{overflow-x:auto}.xl table{font-size:13.5px;width:max-content;min-width:100%}.xl td,.xl th{border:1px solid #d6dfda;padding:6px 9px;white-space:nowrap;border-bottom-width:1px!important}.xl thead th{background:#1b2f6b;color:#fff;border-color:#40528a!important}
-.xl .tabs{display:flex;overflow-x:auto;background:#eef2f0;border-top:1px solid #b9c7c0;font-size:13.5px}.xl .tabs span{flex:none;padding:7px 13px;border-right:1px solid #cfd9d4}.xl .tabs .on{background:#fff;color:#0b6b42;font-weight:700}
+.xl{background:#fff;color:#17211c;border:1px solid #c3c9d1;border-radius:8px;overflow:hidden;font-size:14px}
+.xl .in{overflow-x:auto}.xl table{font-size:13.5px;width:max-content;min-width:100%}.xl td,.xl th{border:1px solid #dde1e6;padding:6px 9px;white-space:nowrap;border-bottom-width:1px!important}.xl thead th{background:#1b2f6b;color:#fff;border-color:#40528a!important}
+.xl .tabs{display:flex;overflow-x:auto;background:#f1f2f4;border-top:1px solid #c3c9d1;font-size:13.5px}.xl .tabs span{flex:none;padding:7px 13px;border-right:1px solid #d5dae0}.xl .tabs .on{background:#fff;color:#0b6b42;font-weight:700}
 .xl .hit{background:#d5f2e3;font-weight:700}.xl .miss{background:#fbdcde;font-weight:700}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:16px 0 22px}.two>*{margin:0}
 .map{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:34px;align-items:start;margin:18px 0}
@@ -58,21 +58,21 @@ tbody th{font-weight:700;width:8.5em}
 .map ol{list-style:none;padding:0;margin:0}.map li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);margin:0}
 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#d92d3a;color:#fff;font:700 14px/1 "Pretendard Variable",sans-serif}
 .map li b{display:block}.map li span+div{font-size:15.5px;line-height:1.55}
-.box{padding:16px 20px;border-radius:12px;background:var(--mint);margin:18px 0}.box.r{background:var(--pink)}.box>:last-child{margin-bottom:0}.box b:first-child{display:block}
+.box{padding:16px 20px;border-radius:12px;background:var(--soft);margin:18px 0}.box.r{background:var(--pink)}.box>:last-child{margin-bottom:0}.box b:first-child{display:block}
 .flow{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 24px}
-.flow li{background:var(--mint);border-radius:12px;padding:14px;margin:0;font-size:15px;line-height:1.5}.flow b{display:block;font-size:16.5px}
-.tree{font:14.5px/1.95 ui-monospace,Menlo,Consolas,"Pretendard Variable",monospace;background:var(--mint);border-radius:12px;padding:18px 20px;margin:14px 0 20px;overflow-x:auto;white-space:pre}.tree i{font-style:normal;color:var(--sub)}
-.bars{margin:16px 0 22px;display:grid;gap:10px}.bars div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;align-items:center}.bars span{min-width:min(100%,12em);padding:9px 14px;border-radius:8px;background:var(--pink);line-height:1.4;font-size:15px}.bars .ok span{background:var(--field);color:#fff;font-weight:600}
+.flow li{background:var(--soft);border-radius:12px;padding:14px;margin:0;font-size:15px;line-height:1.5}.flow b{display:block;font-size:16.5px}
+.tree{font:14.5px/1.95 ui-monospace,Menlo,Consolas,"Pretendard Variable",monospace;background:var(--soft);border-radius:12px;padding:18px 20px;margin:14px 0 20px;overflow-x:auto;white-space:pre}.tree i{font-style:normal;color:var(--sub)}
+.bars{margin:16px 0 22px;display:grid;gap:10px}.bars div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;align-items:center}.bars span{min-width:min(100%,12em);padding:9px 14px;border-radius:8px;background:var(--pink);line-height:1.4;font-size:15px}.bars .ok span{background:var(--bg);box-shadow:inset 0 0 0 2px var(--field);color:var(--green);font-weight:700}
 .grid td,.grid th{text-align:center;padding:9px 6px}.grid tbody th{text-align:left;width:auto}.grid td:last-child{text-align:left}.dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--field)}
-.fade{display:grid;gap:8px;margin:14px 0 20px}.fade p{margin:0;max-width:none;padding:10px 14px;background:var(--mint);border-radius:8px}.fade small{display:block;color:var(--sub);font-size:14px}.fade u{text-decoration:none;display:inline-block;border-bottom:2px solid var(--red);height:1.1em;vertical-align:-2px}
+.fade{display:grid;gap:8px;margin:14px 0 20px}.fade p{margin:0;max-width:none;padding:10px 14px;background:var(--soft);border-radius:8px}.fade small{display:block;color:var(--sub);font-size:14px}.fade u{text-decoration:none;display:inline-block;border-bottom:2px solid var(--red);height:1.1em;vertical-align:-2px}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:18px 0 26px}.shots figure{margin:0}.shots figcaption{padding-top:10px;font-size:15.5px;line-height:1.55}
 .shots .n{margin-right:5px}
 .pic{background:#fff;color:#17211c;border:1px solid var(--line);border-radius:12px;padding:12px}.pic svg{display:block;width:100%}
-pre{white-space:pre-wrap;font:15px/1.65 "Pretendard Variable",sans-serif;background:var(--mint);border-radius:12px;padding:18px 20px;margin:10px 0 8px}
+pre{white-space:pre-wrap;font:15px/1.65 "Pretendard Variable",sans-serif;background:var(--soft);border-radius:12px;padding:18px 20px;margin:10px 0 8px}
 #check label{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
 #check input{width:22px;height:22px;margin:3px 0 0;accent-color:#0e7f50}#check input:checked+span{color:var(--sub);text-decoration:line-through}
 #left{font-weight:700;color:var(--green)}
-footer{background:var(--field);color:#fff;padding:34px clamp(18px,4vw,56px)}footer p{margin:0}footer a{color:#fff}
+footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);padding:34px clamp(18px,4vw,56px)}footer p{margin:0}footer a{color:var(--green)}
 @media(max-width:1180px){.map{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:940px){
  .wrap{display:block}#menu{display:block}
@@ -91,7 +91,7 @@ footer{background:var(--field);color:#fff;padding:34px clamp(18px,4vw,56px)}foot
 .map .txt li{display:list-item;padding:0;margin:0 0 8px;border:0}.map .txt ul{list-style:disc;padding-left:20px}
 </style></head>
 <body>
-<header class="site"><a href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><circle cx="11.5" cy="12" r="5" fill="none" stroke="#12985F" stroke-width="3"/><path d="M18 8v12.5a3 3 0 0 0 3 3h5" fill="none" stroke="#12985F" stroke-width="3" stroke-linecap="round"/></svg><b>열공노트</b></a><button id="menu" aria-expanded="false" aria-controls="nav">책갈피</button></header>
+<header class="site"><a href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#12985F"/><circle cx="11.5" cy="12" r="5" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 8v12.5a3 3 0 0 0 3 3h5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>열공노트</b></a><button id="menu" aria-expanded="false" aria-controls="nav">책갈피</button></header>
 <div class="wrap">
 <nav id="nav" aria-label="책갈피"></nav><div id="veil"></div>
 <main>
@@ -100,7 +100,7 @@ footer{background:var(--field);color:#fff;padding:34px clamp(18px,4vw,56px)}foot
  <p>열공노트는 교재를 직접 만들어 공부하는 학습앱입니다. 내가 만든 문제, 기출 분석 노트를 양식에 맞게 정리하면 앱에서 바로 풀 수 있습니다.</p>
  <p>교재를 처음 만드는 분을 위한 설명서입니다. 엑셀 파일 하나면 됩니다.</p>
  <a class="btn" id="tpl" href="templates/열공노트_교재양식.xlsx" download>교재 양식 받기 (엑셀)</a>
- <small>기준: 교재 양식 v2.2, 앱 V4.20</small></div>
+ <small>기준: 교재 양식 v2.2, 앱 V4.21</small></div>
  <div class="scene" role="img" aria-label="엑셀 한 줄이 앱의 문제 한 개가 되는 모습">
   <div class="xl"><table><thead><tr><th>과목</th><th>문제</th><th>정답</th></tr></thead><tbody><tr><td>한국사</td><td class="hit">고구려 장수왕 때의 일로 옳은 것은?</td><td>1</td></tr><tr><td>한국사</td><td>구석기 시대의 모습으로 옳은 것은?</td><td>2</td></tr><tr><td>한국사</td><td>고구려가 427년에 새로 도읍으로…</td><td>평양</td></tr></tbody></table><div class="tabs"><span class="on">교재</span><span>유형 이론</span><span>교재정보</span></div></div>
   <img src="guide/app-hero.webp" alt="" width="720" height="2514" style="height:520px;object-fit:cover;object-position:top"></div>
@@ -185,7 +185,7 @@ footer{background:var(--field);color:#fff;padding:34px clamp(18px,4vw,56px)}foot
 - 자료에 없는 사실은 지어내지 말고, 확실하지 않은 문제는 id를 따로 알려 주기
 - 끝나면 정답 번호와 해설이 서로 맞는지 전부 다시 확인하기
 - 결과는 엑셀(.xlsx) 파일로 주기</pre>
-<button class="btn g" id="copy">문장 복사</button>
+<button class="btn" id="copy">문장 복사</button>
 <p>AI는 그럴듯한 오답을 만들 수 있습니다. 숫자, 법 조문, 정답은 사람이 원문과 맞춰 보세요.</p>
 
 <h3 id="mistakes">자주 하는 실수</h3>
@@ -240,7 +240,7 @@ footer{background:var(--field);color:#fff;padding:34px clamp(18px,4vw,56px)}foot
    └─ his-map-02.png</div>
 <ol><li><b>압축하기</b>: 교재 엑셀과 그림 폴더를 함께 고르거나, 둘이 들어 있는 폴더를 통째로 압축합니다.<ul><li>갤럭시: [내 파일] 앱에서 길게 눌러 고른 뒤 [더보기] → [압축]</li><li>윈도우: 마우스 오른쪽 버튼 → [압축 대상] → [ZIP 파일]. 윈도우 10은 [보내기] → [압축(ZIP) 폴더]</li><li>맥: 마우스 오른쪽 버튼 → [압축]</li></ul></li><li><b>고르기</b>: 엑셀을 올릴 때와 똑같이 [휴대폰 파일 올리기]에서 압축 파일을 고릅니다. 압축을 풀 필요는 없습니다.</li><li><b>확인하기</b>: ‘그림 2개 중 2개 찾음’처럼 나옵니다. 모자라면 빠진 그림의 이름을 알려 주니, 파일 이름이 글 속의 표시와 같은지 보세요.</li><li><b>책장에 추가</b>: 그림이 많으면 조금 걸립니다. 버튼에 진행 상황이 나옵니다.</li></ol>
 <div class="map"><img src="guide/app-zip.webp" alt="압축 파일을 고른 뒤 그림 2개 중 2개를 찾았다고 나온 확인 화면" width="720" height="1360"><div class="txt">
-<ul><li>형식은 zip이어야 합니다. 7z, rar, egg, alz와 암호를 건 압축 파일은 읽지 못합니다.</li><li>크기는 400MB까지입니다. 그림이 크면 앱이 줄여서 저장합니다.</li><li>한 압축 파일에 교재를 여러 권 넣으면 올릴 교재를 고를 수 있고, 그림 폴더를 함께 씁니다.</li><li>구글로 로그인하면 그림이 내 구글 드라이브의 ‘열공노트’ 폴더에도 저장됩니다. 앱을 다시 설치해도 로그인하면 돌아옵니다. 저장이 끝날 때까지는 교재 화면에 진행 상황이 나옵니다.</li></ul></div></div>
+<ul><li>형식은 zip이어야 합니다. 7z, rar, egg, alz와 암호를 건 압축 파일은 읽지 못합니다.</li><li>크기는 400MB까지입니다. 그림이 크면 앱이 줄여서 저장합니다.</li><li>한 압축 파일에 교재를 여러 권 넣으면 올릴 교재를 고를 수 있고, 그림 폴더를 함께 씁니다.</li><li>구글로 로그인하면 그림이 내 구글 드라이브의 ‘열공노트’ 폴더에도 저장됩니다. <small>(실제 폴더 이름: 열공노트_앱데이터(지우지 마세요))</small> 앱을 다시 설치해도 로그인하면 돌아옵니다. 저장이 끝날 때까지는 교재 화면에 진행 상황이 나옵니다.</li></ul></div></div>
 <h3 id="errors">오류가 나왔을 때</h3>
 <p>오류가 난 줄은 빼고 나머지만 올라갑니다. 화면에 나온 줄 번호를 엑셀에서 찾아 고친 뒤 파일을 다시 고르세요.</p>
 <div class="map"><img src="guide/app-error.webp" alt="3번째 줄과 4번째 줄에 오류가 있다고 알려 주는 화면" width="720" height="1360"><table class="stack"><thead><tr><th>앱에 나온 말</th><th>고칠 곳</th></tr></thead><tbody>
@@ -307,7 +307,7 @@ footer{background:var(--field);color:#fff;padding:34px clamp(18px,4vw,56px)}foot
 <p>체크한 내용은 이 기기에 남습니다. <span id="left" aria-live="polite"></span></p>
 <h3 id="check-all">모든 교재</h3><div data-list="a"></div>
 <h3 id="check-partner">제휴 교재라면 더 확인하세요</h3><div data-list="p"></div>
-<button class="btn g" id="reset" style="margin-top:20px">체크 모두 지우기</button>
+<button class="btn" id="reset" style="margin-top:20px">체크 모두 지우기</button>
 </section>
 
 <section id="help" data-tab="질문과 문의"><h2>자주 묻는 질문과 문의</h2>
