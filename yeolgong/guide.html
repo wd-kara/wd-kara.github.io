@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>교재 만들기 안내서</title>
-<meta name="claude:search" content="열공노트 앱에서 쓸 교재를 엑셀로 만드는 방법을 알려 주는 한 페이지 안내서. 왼쪽 책갈피 메뉴로 양식 채우기, 유형 나누기, 앱에 올리기, 그림, 저작권, 체크리스트로 바로 갈 수 있어요. 실제 앱 화면과 시트 예시가 있는 초록색 사용 설명서, 도움말 페이지예요.">
+<meta name="claude:search" content="열공노트 앱에서 쓸 교재를 엑셀로 만드는 방법을 알려 주는 한 페이지 안내서. 왼쪽 목차로 양식 채우기, 유형 나누기, 앱에 올리기, 그림, 저작권, 체크리스트로 바로 갈 수 있어요. 실제 앱 화면과 시트 예시가 있는 초록색 사용 설명서, 도움말 페이지예요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<!-- 고치는 법: 장(section)을 넣거나 빼면 책갈피 메뉴는 저절로 바뀌어요. section의 id = 주소, data-tab = 메뉴 이름, h3의 id = 작은 메뉴.
+<!-- 고치는 법: 장(section)을 넣거나 빼면 목차는 저절로 바뀌어요. section의 id = 주소, data-tab = 메뉴 이름, h3의 id = 작은 메뉴.
      앱 화면 그림은 tools/make-guide-img.js 로 다시 만들어요 (site/guide/). 공지·제휴문의 페이지가 생기면 .site 안에 링크를 넣으면 돼요. -->
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#191c21;--sub:#5b6270;--line:#e1e4e8;--soft:#f5f6f8;--green:#0c7a4b;--field:#0e7f50;--red:#c92331;--pink:#fdeced;--edge:#c9ced6}
+:root{color-scheme:light;--bg:#fff;--ink:#191c21;--sub:#5b6270;--line:#e1e4e8;--soft:#f5f6f8;--green:#0c7a4b;--field:#0e7f50;--red:#c92331;--pink:#fdeced;--edge:#c9ced6;--rule:#d4d4d4}
 /* 초록(--green 글자, --field 채움)은 버튼·링크·현재 메뉴·작은 강조에만. 넓은 면은 흰색과 --soft 회색 (12/26 결정) */
 
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
+/* 메뉴로 갔을 때 멈추는 자리는 여기 한 곳에서만 정해요 (h3에 scroll-margin을 또 주면 덜 내려가요) */
+html{scroll-padding-top:60px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
 a{color:var(--green);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -18,14 +19,14 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .site svg{width:32px;height:32px}.site b{font-size:18px;letter-spacing:-.02em}.site a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
 #menu{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:10px;background:none;color:var(--ink);font-weight:600;font-size:15px;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrap{display:grid;grid-template-columns:264px minmax(0,1fr)}
-/* 책갈피 메뉴 */
-#nav{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;padding:22px 0 30px;background:var(--bg);border-right:1px solid var(--line)}
+/* 목차: 글자만. 지금 보는 곳은 초록 굵은 글씨 */
+#nav{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;padding:26px 16px 30px 20px;background:var(--bg);border-right:1px solid var(--line)}
 #nav ol{list-style:none;margin:0;padding:0}
-#nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
-#nav>ol>li>a{width:calc(100% - 34px);margin-bottom:5px;padding:6px 26px 6px 20px;background:var(--soft);font-weight:600;font-size:15.5px;line-height:1.35;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%)}
-#nav>ol>li.on>a{width:calc(100% - 10px);background:var(--field);color:#fff}
-#nav ol ol{display:none;padding:2px 0 10px}#nav li.on ol{display:block}
-#nav ol ol a{min-height:38px;padding:4px 16px 4px 32px;font-size:14.5px;line-height:1.4;color:var(--sub)}#nav ol ol a.on{color:var(--green);font-weight:700}
+#nav a{display:flex;align-items:center;min-height:44px;padding:5px 0;color:var(--ink);font-weight:600;font-size:15.5px;line-height:1.4;text-decoration:none}#nav a:hover{text-decoration:underline}
+#nav .on>a{color:var(--green);font-weight:800}
+#nav ol ol{display:none;margin:2px 0 12px;border-left:1px solid var(--rule)}#nav .on>ol{display:block}
+#nav ol ol a{min-height:38px;margin-left:-1px;padding:4px 0 4px 14px;border-left:2px solid transparent;font-weight:400;font-size:14.5px;color:var(--sub)}
+#nav ol ol .on>a{border-color:var(--green);font-weight:700}
 #veil{display:none}
 /* 본문 */
 .hero{background:var(--soft);padding:48px clamp(18px,4vw,56px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;overflow:hidden}
@@ -35,12 +36,13 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .scene{position:relative;min-height:400px}
 .scene .xl{position:absolute;left:0;top:10px;width:78%;transform:rotate(-3deg)}
 .scene img{position:absolute;right:0;top:64px;width:min(56%,270px);border-radius:22px;border:7px solid #1d2126;box-shadow:0 14px 34px #0002}
-main section{padding:56px clamp(18px,4vw,56px) 44px;border-top:1px solid var(--line)}
+main section{padding:72px clamp(18px,4vw,56px) 96px;border-top:1px solid #333}
 main section>*{max-width:940px}
 h2{font-size:clamp(27px,3.2vw,36px);line-height:1.2;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
-h3{font-size:21px;line-height:1.35;letter-spacing:-.02em;margin:44px 0 10px;scroll-margin-top:76px}
-h4{font-size:17px;margin:22px 0 6px}
-p,ul,ol{margin:0 0 14px}main p,main li{max-width:44em}main ul,main ol{padding-left:1.25em}main li{margin:5px 0}
+h3{font-size:21px;line-height:1.35;letter-spacing:-.02em;margin:72px 0 14px;padding-top:52px;border-top:1px solid var(--rule)}h2+h3{margin-top:36px;padding-top:40px}
+h4{font-size:17px;margin:34px 0 8px}
+p,ul,ol{margin:0 0 18px}main p,main li{max-width:44em}main ul,main ol{padding-left:1.25em}main li{margin:8px 0}
+/* 놓치면 안 되는 문장만 <b class="k">로, 단계마다 한 문장쯤 (12/27 결정) */
 b.k{color:var(--green)}
 code{font:600 .93em ui-monospace,Menlo,Consolas,"Pretendard Variable",monospace;background:var(--soft);padding:2px 6px;border-radius:5px;white-space:nowrap}
 .scroll{overflow-x:auto;margin:14px 0 20px}
@@ -76,24 +78,25 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 @media(max-width:1180px){.map{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:940px){
  .wrap{display:block}#menu{display:block}
- #nav{position:fixed;z-index:31;left:0;top:0;height:100%;width:min(300px,84vw);transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}
- .open #nav{transform:none;visibility:visible}.open #veil{display:block;position:fixed;inset:0;z-index:30;background:#0009}
+ #nav{display:none;position:fixed;z-index:19;inset:60px 0 auto;height:auto;max-height:calc(100dvh - 60px);padding:6px 20px 16px;border:0;border-bottom:1px solid #333;overscroll-behavior:contain}
+ #nav>ol>li{border-bottom:1px solid var(--line)}#nav>ol>li:last-child{border:0}#nav>ol>li>a{min-height:50px;font-size:17px}#nav ol ol a{min-height:44px;font-size:16px}
+ .open #nav{display:block}.open #veil{display:block;position:fixed;inset:60px 0 0;z-index:18;background:#0006}.open body{overflow:hidden}
 }
 @media(max-width:640px){
  body{font-size:16px}.hero{grid-template-columns:minmax(0,1fr);gap:0;padding-top:34px}.hero small{padding-bottom:14px}.scene{min-height:330px}.scene img{width:200px;top:44px}
  .map,.two{grid-template-columns:minmax(0,1fr)}.map img{max-width:330px;margin:auto}.flow{grid-template-columns:minmax(0,1fr)}
  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}.shots figure{flex:0 0 74%;scroll-snap-align:start}
- main section{padding-block:42px 32px}
+ main section{padding-block:52px 68px}h3{margin-top:54px;padding-top:40px}
  .stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack :is(td,th){display:block;width:auto;border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l) " · ";font-weight:700;color:var(--green)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#nav{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.site,#nav,#veil{display:none}.wrap{display:block}}
-.map .txt li{display:list-item;padding:0;margin:0 0 8px;border:0}.map .txt ul{list-style:disc;padding-left:20px}
+.map .txt li b{display:inline}.map .txt li{display:list-item;padding:0;margin:0 0 8px;border:0}.map .txt ul{list-style:disc;padding-left:20px}
 </style></head>
 <body>
-<header class="site"><a href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#12985F"/><circle cx="11.5" cy="12" r="5" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 8v12.5a3 3 0 0 0 3 3h5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>열공노트</b></a><button id="menu" aria-expanded="false" aria-controls="nav">책갈피</button></header>
+<header class="site"><a href="https://enougheffect.kr/yeolgong/" aria-label="열공노트 홈페이지로 가기"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#12985F"/><circle cx="11.5" cy="12" r="5" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 8v12.5a3 3 0 0 0 3 3h5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>열공노트</b></a><button id="menu" aria-expanded="false" aria-controls="nav">목차</button></header>
 <div class="wrap">
-<nav id="nav" aria-label="책갈피"></nav><div id="veil"></div>
+<nav id="nav" aria-label="목차"></nav><div id="veil"></div>
 <main>
 <div class="hero">
  <div><h1>교재 만들기 안내서</h1>
@@ -108,7 +111,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 
 <section id="start" data-tab="시작하기 전에"><h2>시작하기 전에</h2>
 <ol class="flow"><li><b>양식 받기</b>빈 파일 대신 양식을 복사해 씁니다.</li><li><b>문제 채우기</b>한 줄에 문제 하나씩 적습니다.</li><li><b>유형 정리</b>유형 이름을 붙이고 이론을 씁니다.</li><li><b>점검</b>체크리스트로 확인합니다.</li><li><b>앱에 올리기</b>휴대폰에서 파일을 고르면 끝입니다. 그림이 있으면 압축해서 올립니다.</li></ol>
-<p>처음에는 10문제쯤 되는 작은 교재로 끝까지 한 번 해 보세요. 익숙해지면 분량을 늘리는 것이 빠릅니다.</p>
+<p><b class="k">처음에는 10문제쯤 되는 작은 교재로 끝까지 한 번 해 보세요.</b> 익숙해지면 분량을 늘리는 것이 빠릅니다.</p>
 <h3 id="two-ways">내 교재와 제휴 교재는 되는 것이 다릅니다</h3>
 <p>교재가 앱에 들어가는 길은 두 가지입니다. 만드는 양식은 같지만, 지금 앱에서 보이는 내용이 조금 다릅니다.</p>
 <table class="stack"><thead><tr><th></th><th>내 교재</th><th>제휴 교재</th></tr></thead><tbody>
@@ -145,7 +148,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 <li><span class="n">9</span><div><b>유형, 유형 이론</b>유형 이름을 제목으로 이론이 접혀 있고, 누르면 펼쳐집니다.</div></li></ol></div>
 
 <h3 id="columns">교재 시트의 24개 칸</h3>
-<p>머리글 이름은 바꾸지 마세요. 앱이 머리글을 보고 칸을 구분합니다. 순서는 달라도 되고, 꼭 채울 칸은 <b class="k">과목, 문제, 정답</b> 세 개입니다.</p>
+<p><b class="k">머리글 이름은 바꾸지 마세요.</b> 앱이 머리글을 보고 칸을 구분합니다. 순서는 달라도 되고, 꼭 채울 칸은 <b class="k">과목, 문제, 정답</b> 세 개입니다.</p>
 <table class="stack"><thead><tr><th>칸</th><th>쓰는 법</th></tr></thead><tbody>
 <tr><th>과목 <b class="k">필수</b></th><td>과목 이름. 예: 한국사</td></tr>
 <tr><th>문제 <b class="k">필수</b></th><td>문제 문장. 엑셀 표는 넣을 수 없으므로 글로 풀어 씁니다.</td></tr>
@@ -159,22 +162,22 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 <tr><th>번호</th><td>그 회차의 문제 번호</td></tr>
 <tr><th>대분류~세분류</th><td>목차 네 단계(대·중·소·세분류). 책 목차 순서를 따르고, 없는 단계는 비웁니다. 앞에 01, 02를 붙이면 번호순으로 나옵니다.</td></tr>
 <tr><th>유형</th><td>문제가 묻는 핵심 키워드. <a href="#types">유형 나누는 법</a>을 참고하세요.</td></tr>
-<tr><th>id</th><td>문제마다 겹치지 않는 고유 번호. 한 번 정하면 바꾸지 마세요. 비우면 줄 순서가 번호가 되어, 나중에 줄을 끼워 넣을 때 어긋날 수 있습니다.</td></tr></tbody></table>
+<tr><th>id</th><td>문제마다 겹치지 않는 고유 번호. <b class="k">한 번 정하면 바꾸지 마세요.</b> 비우면 줄 순서가 번호가 되어, 나중에 줄을 끼워 넣을 때 어긋날 수 있습니다.</td></tr></tbody></table>
 <div class="box"><b>연도와 회차는 두 칸에 나눠 적습니다</b><p>연도 칸을 비우고 회차에 1만 적으면 2025년 1회와 2026년 1회가 하나로 합쳐집니다. 연도 칸이 비면 모의고사에서 기출 회차를 고를 수도 없습니다.</p></div>
 
 <h3 id="theory">유형 이론 시트</h3>
-<p>유형마다 핵심 이론을 한 번만 정리합니다. 앱이 유형 이름으로 문제와 이론을 연결하므로, 두 시트의 유형 이름은 띄어쓰기까지 똑같아야 합니다.</p>
+<p>유형마다 핵심 이론을 한 번만 정리합니다. 앱이 유형 이름으로 문제와 이론을 연결하므로, <b class="k">두 시트의 유형 이름은 띄어쓰기까지 똑같아야 합니다.</b></p>
 <div class="two"><div class="xl"><div class="in"><table><thead><tr><th>교재 시트의 유형</th></tr></thead><tbody><tr><td class="hit">고구려의 전성기</td></tr><tr><td class="miss">고려의 지방제도</td></tr></tbody></table></div></div><div class="xl"><div class="in"><table><thead><tr><th>유형 이론 시트의 유형</th></tr></thead><tbody><tr><td class="hit">고구려의 전성기 (연결됨)</td></tr><tr><td class="miss">고려의 지방 제도 (띄어쓰기가 달라 끊김)</td></tr></tbody></table></div></div></div>
 <ul><li>소제목으로 시작하고, 한 줄에 한 가지 정보만 적습니다.</li><li>숫자, 기간, 기준, 예외는 강조합니다.</li><li>자주 헷갈리는 내용은 그 자리에서 구분해 적습니다. 예: A는 원칙, B는 예외.</li><li><b>순서</b> 칸에 10, 20, 30처럼 띄워 적으면 그 순서로 나오고, 나중에 끼워 넣기도 쉽습니다.</li><li>한 칸 안에서 줄을 바꾸려면 엑셀에서 Alt+Enter를 누릅니다.</li></ul>
 
 <h3 id="bold">굵은 글씨와 소제목 만드는 법</h3>
-<p>엑셀의 굵게 기능은 앱에 전달되지 않습니다. 글자 앞뒤에 별표 두 개를 붙이세요. 줄 맨 앞에 쓰면 소제목, 문장 중간에 쓰면 강조가 됩니다.</p>
+<p><b class="k">엑셀의 굵게 기능은 앱에 전달되지 않습니다.</b> 글자 앞뒤에 별표 두 개를 붙이세요. 줄 맨 앞에 쓰면 소제목, 문장 중간에 쓰면 강조가 됩니다.</p>
 <div class="two"><div class="box"><b>이렇게 적으면</b><p>**왕별 업적**<br>• 장수왕: **평양 천도(427년)**</p></div><div class="pic"><b style="display:block;color:#54625b">앱에서는</b><b>왕별 업적</b><br>• 장수왕: <b style="color:#0c7a4b">평양 천도(427년)</b></div></div>
 <p>별표는 <b>핵심이론과 유형 이론</b>에서만 됩니다. 문제, 상세해설, 보기별 해설에 쓰면 별표가 그대로 보입니다.</p>
 
 <h3 id="info">교재정보 시트</h3>
 <p>내 교재는 여기 적은 제목과 시험이 올릴 때 미리 채워집니다. 비워 두어도 됩니다. 요약과 출처, 검수는 제휴 교재에서만 앱에 나옵니다.</p>
-<ul><li><b>제목</b>: 앱에 보이는 교재 이름입니다. 비우면 파일이나 폴더 이름이 나옵니다.</li><li><b>시험</b>: 앱의 시험 목록에 있는 이름과 똑같이 적습니다. 다르면 다른 시험으로 분류되어 찾기 어렵습니다.</li><li><b>요약</b>: 교재 소개 글입니다. 무엇을 다루는 교재인지 한두 줄로 꼭 적습니다.</li><li><b>출처</b>: 기출을 썼다면 시행기관과 연도 범위를 적습니다.</li><li><b>검수</b>: 사람이 직접 검수한 뒤에만 날짜를 적습니다. AI가 스스로 점검한 것은 검수가 아닙니다.</li></ul>
+<ul><li><b>제목</b>: 앱에 보이는 교재 이름입니다. 비우면 파일이나 폴더 이름이 나옵니다.</li><li><b>시험</b>: 앱의 시험 목록에 있는 이름과 똑같이 적습니다. 다르면 다른 시험으로 분류되어 찾기 어렵습니다.</li><li><b>요약</b>: 교재 소개 글입니다. 무엇을 다루는 교재인지 한두 줄로 꼭 적습니다.</li><li><b>출처</b>: 기출을 썼다면 시행기관과 연도 범위를 적습니다.</li><li><b>검수</b>: 사람이 직접 검수한 뒤에만 날짜를 적습니다. <b class="k">AI가 스스로 점검한 것은 검수가 아닙니다.</b></li></ul>
 
 <h3 id="ai">AI에게 정리를 맡길 때</h3>
 <p>양식 파일의 작성규칙 시트는 AI도 읽을 수 있게 쓰여 있습니다. 양식 파일과 내 자료를 함께 올리고 아래 문장을 붙여 넣으세요.</p>
@@ -186,7 +189,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 - 끝나면 정답 번호와 해설이 서로 맞는지 전부 다시 확인하기
 - 결과는 엑셀(.xlsx) 파일로 주기</pre>
 <button class="btn" id="copy">문장 복사</button>
-<p>AI는 그럴듯한 오답을 만들 수 있습니다. 숫자, 법 조문, 정답은 사람이 원문과 맞춰 보세요.</p>
+<p>AI는 그럴듯한 오답을 만들 수 있습니다. <b class="k">숫자, 법 조문, 정답은 사람이 원문과 맞춰 보세요.</b></p>
 
 <h3 id="mistakes">자주 하는 실수</h3>
 <table class="stack"><thead><tr><th>이런 일이 생기면</th><th>이렇게 고칩니다</th></tr></thead><tbody>
@@ -198,7 +201,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 
 <section id="types" data-tab="유형과 기출 분석"><h2>유형 나누기와 기출 분석</h2>
 <h3 id="keyword">유형은 핵심 키워드로 나눕니다</h3>
-<p>유형은 개념 문제, 응용 문제 같은 문제 형식이 아닙니다. 문제가 묻는 핵심 키워드, 즉 출제 포인트입니다. 골절 문제가 여러 해에 걸쳐 나왔더라도 묻는 내용이 치유 과정이면 한 유형, 합병증이면 다른 유형입니다. 교재 목차의 마지막 소제목 단위로 나누면 적당합니다.</p>
+<p>유형은 개념 문제, 응용 문제 같은 문제 형식이 아닙니다. <b class="k">문제가 묻는 핵심 키워드, 즉 출제 포인트입니다.</b> 골절 문제가 여러 해에 걸쳐 나왔더라도 묻는 내용이 치유 과정이면 한 유형, 합병증이면 다른 유형입니다. 교재 목차의 마지막 소제목 단위로 나누면 적당합니다.</p>
 <h4>한 유형에 문제가 몇 개면 좋을까요</h4>
 <div class="bars"><div><b>1~2개</b><span style="width:38%">이웃 유형과 합칩니다</span></div><div class="ok"><b>3~25개</b><span>알맞은 크기입니다. 평균 10개쯤이면 좋습니다</span></div><div><b>26개 이상</b><span style="width:62%">둘로 나눕니다</span></div></div>
 <ul><li>과목당 50~60개 유형이 적당합니다. 문제가 적은 교재라면 더 적어도 됩니다.</li><li>같은 조문, 같은 개념을 묻는 문제는 연도와 과목이 달라도 한 유형으로 묶습니다.</li><li>이름만 보고 무엇을 묻는지 알 수 있게 짓습니다. ‘기타’, ‘종합’, ‘개념’처럼 막연한 이름은 피합니다.</li><li>유형 순서는 목차를 따르고, 유형 이론 시트의 순서 칸으로 정합니다.</li></ul>
@@ -215,7 +218,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 <section id="steps" data-tab="단계별 교재"><h2>객관식, 블랭크, 주관식으로 이어가기</h2>
 <p>암기가 필요한 시험은 단계별로 교재를 나누면 효과적입니다. 분량이 적으면 객관식과 블랭크를 한 권에 담아도 됩니다.</p>
 <h3 id="step1">1단계 객관식: 맞고 틀린 것을 가려냅니다</h3>
-<p>오답은 실제 함정으로 만듭니다. 비슷한 개념 맞바꾸기, 숫자 살짝 바꾸기, 예외를 원칙처럼 쓰기가 좋습니다. 정답 보기만 유독 길지 않게 오답 보기도 구체적으로 써 주세요.</p>
+<p><b class="k">오답은 실제 함정으로 만듭니다.</b> 비슷한 개념 맞바꾸기, 숫자 살짝 바꾸기, 예외를 원칙처럼 쓰기가 좋습니다. 정답 보기만 유독 길지 않게 오답 보기도 구체적으로 써 주세요.</p>
 <h3 id="step2">2단계 블랭크: 보기 없이 떠올립니다</h3>
 <p>단어 하나에서 시작해 문장 전체까지 빈칸을 넓혀 갑니다. 보기 칸을 비우고 정답 칸에 빈칸의 답을 적으면 됩니다.</p>
 <div class="fade"><p><small>단어</small>장수왕은 427년 도읍을 <u style="width:3.5em"></u>으로 옮겼다.</p><p><small>문장 일부</small>장수왕은 427년 <u style="width:10em"></u>.</p><p><small>문장 전체</small>장수왕의 업적: <u style="width:min(16em,60%)"></u></p></div>
@@ -240,9 +243,9 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
    └─ his-map-02.png</div>
 <ol><li><b>압축하기</b>: 교재 엑셀과 그림 폴더를 함께 고르거나, 둘이 들어 있는 폴더를 통째로 압축합니다.<ul><li>갤럭시: [내 파일] 앱에서 길게 눌러 고른 뒤 [더보기] → [압축]</li><li>윈도우: 마우스 오른쪽 버튼 → [압축 대상] → [ZIP 파일]. 윈도우 10은 [보내기] → [압축(ZIP) 폴더]</li><li>맥: 마우스 오른쪽 버튼 → [압축]</li></ul></li><li><b>고르기</b>: 엑셀을 올릴 때와 똑같이 [휴대폰 파일 올리기]에서 압축 파일을 고릅니다. 압축을 풀 필요는 없습니다.</li><li><b>확인하기</b>: ‘그림 2개 중 2개 찾음’처럼 나옵니다. 모자라면 빠진 그림의 이름을 알려 주니, 파일 이름이 글 속의 표시와 같은지 보세요.</li><li><b>책장에 추가</b>: 그림이 많으면 조금 걸립니다. 버튼에 진행 상황이 나옵니다.</li></ol>
 <div class="map"><img src="guide/app-zip.webp" alt="압축 파일을 고른 뒤 그림 2개 중 2개를 찾았다고 나온 확인 화면" width="720" height="1360"><div class="txt">
-<ul><li>형식은 zip이어야 합니다. 7z, rar, egg, alz와 암호를 건 압축 파일은 읽지 못합니다.</li><li>크기는 400MB까지입니다. 그림이 크면 앱이 줄여서 저장합니다.</li><li>한 압축 파일에 교재를 여러 권 넣으면 올릴 교재를 고를 수 있고, 그림 폴더를 함께 씁니다.</li><li>구글로 로그인하면 그림이 내 구글 드라이브의 ‘열공노트’ 폴더에도 저장됩니다. <small>(실제 폴더 이름: 열공노트_앱데이터(지우지 마세요))</small> 앱을 다시 설치해도 로그인하면 돌아옵니다. 저장이 끝날 때까지는 교재 화면에 진행 상황이 나옵니다.</li></ul></div></div>
+<ul><li><b class="k">형식은 zip이어야 합니다.</b> 7z, rar, egg, alz와 암호를 건 압축 파일은 읽지 못합니다.</li><li>크기는 400MB까지입니다. 그림이 크면 앱이 줄여서 저장합니다.</li><li>한 압축 파일에 교재를 여러 권 넣으면 올릴 교재를 고를 수 있고, 그림 폴더를 함께 씁니다.</li><li>구글로 로그인하면 그림이 내 구글 드라이브의 ‘열공노트’ 폴더에도 저장됩니다. <small>(실제 폴더 이름: 열공노트_앱데이터(지우지 마세요))</small> 앱을 다시 설치해도 로그인하면 돌아옵니다. 저장이 끝날 때까지는 교재 화면에 진행 상황이 나옵니다.</li></ul></div></div>
 <h3 id="errors">오류가 나왔을 때</h3>
-<p>오류가 난 줄은 빼고 나머지만 올라갑니다. 화면에 나온 줄 번호를 엑셀에서 찾아 고친 뒤 파일을 다시 고르세요.</p>
+<p><b class="k">오류가 난 줄은 빼고 나머지만 올라갑니다.</b> 화면에 나온 줄 번호를 엑셀에서 찾아 고친 뒤 파일을 다시 고르세요.</p>
 <div class="map"><img src="guide/app-error.webp" alt="3번째 줄과 4번째 줄에 오류가 있다고 알려 주는 화면" width="720" height="1360"><table class="stack"><thead><tr><th>앱에 나온 말</th><th>고칠 곳</th></tr></thead><tbody>
 <tr><th>정답은 1~4 숫자로 적어 주세요</th><td>정답 번호가 보기 수보다 크거나 글자가 들어 있습니다.</td></tr>
 <tr><th>보기는 1번부터 빈칸 없이 2~5개 적어 주세요</th><td>보기 중간이 비었거나 하나뿐입니다.</td></tr>
@@ -256,8 +259,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 <h3 id="pc">PC에서 올리기</h3>
 <p>PC 버전 열공노트는 준비 중입니다. 열리면 같은 [+ 교재 추가] 메뉴에서 PC에 있는 파일을 바로 고를 수 있습니다. 그 전까지는 휴대폰 앱에서 올려 주세요.</p>
 <h3 id="update">올린 뒤에 고치고 싶다면</h3>
-<p>원본 엑셀을 고쳐 <b>같은 교재 이름</b>으로 다시 올립니다. 앱이 같은 이름의 교재를 찾으면 [이 파일로 바꾸기]와 [새 교재로 넣기] 가운데 고를 수 있습니다.</p>
-<ul><li>[이 파일로 바꾸기]를 고르면 학습카드와 푼 기록이 이어집니다.</li><li>글만 고쳤다면 엑셀만 올려도 됩니다. 전에 올린 그림은 그대로 나옵니다. 그림을 바꾸거나 더했다면 압축 파일로 다시 올리세요.</li><li>책장에서 교재를 지우고 다시 올리면 기록이 이어지지 않습니다. 지우지 말고 바꾸세요.</li></ul>
+<p>원본 엑셀을 고쳐 <b class="k">같은 교재 이름</b>으로 다시 올립니다. 앱이 같은 이름의 교재를 찾으면 [이 파일로 바꾸기]와 [새 교재로 넣기] 가운데 고를 수 있습니다.</p>
+<ul><li>[이 파일로 바꾸기]를 고르면 학습카드와 푼 기록이 이어집니다.</li><li>글만 고쳤다면 엑셀만 올려도 됩니다. 전에 올린 그림은 그대로 나옵니다. 그림을 바꾸거나 더했다면 압축 파일로 다시 올리세요.</li><li>책장에서 교재를 지우고 다시 올리면 기록이 이어지지 않습니다. <b class="k">지우지 말고 바꾸세요.</b></li></ul>
 <h3 id="study">공부할 때 팁</h3>
 <ul><li>유형별로 풀면 약한 유형이 보입니다. 틀린 유형의 유형 이론부터 다시 읽어 보세요.</li><li>유형 이론은 읽어주기로 들을 수도 있습니다.</li><li>연도와 회차를 채웠다면 모의고사에서 기출 회차를 골라 실제 시험처럼 풀 수 있습니다.</li><li>블랭크 문제는 소리 내어 말하면서 풀면 암기에 도움이 됩니다.</li></ul>
 </section>
@@ -272,7 +275,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 │     ├─ med-bone-01.png
 │     └─ med-bone-02.png
 └─ _보관/              <i>옛 버전</i></div>
-<ul><li>파일 이름은 교재 제목과 같게 맞춥니다. 내 교재는 교재정보에 제목이 없으면 파일 이름이 교재 이름으로 채워집니다.</li><li>‘교재 이름’ 폴더를 그대로 압축하면 앱에 올릴 압축 파일이 됩니다.</li><li>교재를 고칠 때는 원본 파일을 고치고, 옛 버전은 보관 폴더로 옮깁니다. 같은 폴더에 옛 파일이 남으면 어느 것이 최신인지 헷갈립니다.</li></ul>
+<ul><li>파일 이름은 교재 제목과 같게 맞춥니다. 내 교재는 교재정보에 제목이 없으면 파일 이름이 교재 이름으로 채워집니다.</li><li>‘교재 이름’ 폴더를 그대로 압축하면 앱에 올릴 압축 파일이 됩니다.</li><li>교재를 고칠 때는 원본 파일을 고치고, <b class="k">옛 버전은 보관 폴더로 옮깁니다.</b> 같은 폴더에 옛 파일이 남으면 어느 것이 최신인지 헷갈립니다.</li></ul>
 <h3 id="folder-partner">제휴 교재 폴더를 전달할 때</h3>
 <ul><li>‘교재 이름’ 폴더를 통째로 전달합니다. 교재 파일, 표지, 그림 폴더가 같은 폴더에 있어야 앱이 읽습니다.</li><li>같은 시리즈는 한 폴더에 함께 두면 그림 폴더를 같이 쓸 수 있습니다. 이때 표지 파일은 교재 파일과 같은 이름으로 각각 만듭니다.</li><li>고칠 때는 같은 파일의 내용을 바꾸고 id는 그대로 둡니다. 앱에 [업데이트] 버튼이 뜨고 푼 기록이 이어집니다.</li></ul>
 </section>
@@ -282,7 +285,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 <h3 id="mark">글 속에 표시 한 줄을 적습니다</h3>
 <p>칸을 따로 만들거나 엑셀에 그림을 붙이지 않습니다. 그림이 나올 자리에 이름만 적습니다.</p>
 <table class="stack"><tbody><tr><th>글 속의 표시</th><td><code>[그림:med-bone-01]</code> (확장자 없이)</td></tr><tr><th>그림 파일</th><td><code>그림/med-bone-01.png</code> (이름이 같아야 합니다)</td></tr><tr><th>그림 목록 시트</th><td>그림 이름 <code>med-bone-01</code>, 제목, 만든 방법, 출처</td></tr></tbody></table>
-<ul><li><b>넣는 곳</b>: 문제, 핵심이론, 유형 이론 칸입니다. 보기, 정답, 해설1~해설5에 적으면 글자가 그대로 보입니다.</li><li><b>이름</b>: 영문 소문자, 숫자, 하이픈만 씁니다. 과목-주제-번호로 지으면 찾기 쉽습니다.</li><li><b>정답 숨기기</b>: 문제를 푸는 동안 그림 제목이 함께 보입니다. 정답을 알려 주는 말을 제목과 그림에 넣지 마세요.</li><li><b>형식</b>: png나 jpg, 가로 약 1,200px, 한 장 100~200KB를 권합니다. 400KB가 넘으면 줄여서 보여 줍니다.</li><li><b>그림이 빠졌을 때</b>: 문제 칸의 그림 파일이 없으면 회색 칸이 나오고, 그 문제는 틀려도 오답으로 세지 않습니다.</li></ul>
+<ul><li><b>넣는 곳</b>: 문제, 핵심이론, 유형 이론 칸입니다. 보기, 정답, 해설1~해설5에 적으면 글자가 그대로 보입니다.</li><li><b>이름</b>: 영문 소문자, 숫자, 하이픈만 씁니다. 과목-주제-번호로 지으면 찾기 쉽습니다.</li><li><b>정답 숨기기</b>: 문제를 푸는 동안 그림 제목이 함께 보입니다. <b class="k">정답을 알려 주는 말을 제목과 그림에 넣지 마세요.</b></li><li><b>형식</b>: png나 jpg, 가로 약 1,200px, 한 장 100~200KB를 권합니다. 400KB가 넘으면 줄여서 보여 줍니다.</li><li><b>그림이 빠졌을 때</b>: 문제 칸의 그림 파일이 없으면 회색 칸이 나오고, 그 문제는 틀려도 오답으로 세지 않습니다.</li></ul>
 <h3 id="which">어떤 그림을 넣을까요</h3>
 <div class="two"><div class="box"><b>넣으면 좋은 그림</b><ul><li>없으면 풀 수 없는 문제의 그림</li><li>글만으로 이해하기 어려운 이론의 대표 그림</li><li>표와 도식으로 봐야 하는 자료</li></ul></div><div class="box r"><b>넣지 않는 그림</b><ul><li>장식용 그림</li><li>조문이나 문장만 있는 그림. 글로 쓰는 편이 읽기 쉽고 가볍습니다</li><li>가장자리가 잘렸거나 옆 글자 조각이 남은 그림</li></ul></div></div>
 <h3 id="abcd">보기가 그림인 문제</h3>
@@ -299,8 +302,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 <tr><th>공공누리 제1유형 자료</th><td>됩니다</td><td>출처를 표시하면 됩니다. 자료에 제1유형 표시가 실제로 있는지 확인하세요</td></tr>
 <tr><th>그 밖의 기출문제</th><td>나만 쓰는 범위에서 됩니다</td><td>내용을 참고해 스스로 다시 쓴 변형 문제로 만듭니다</td></tr>
 <tr><th>상업적 이용 금지 자료</th><td>이용 조건을 확인하세요</td><td>쓰지 않습니다</td></tr></tbody></table>
-<ul><li>책이나 인터넷 그림을 그대로 따라 그리는 것도 안 됩니다. 직접 구성해 새로 그리거나 이용 허락을 확인하세요.</li><li>링크 공유를 켜거나 파일을 단체방에 올리면 다른 사람과 나누는 것이 됩니다.</li><li>이름, 연락처 같은 개인정보는 교재에 넣지 마세요.</li></ul>
-<p>공공누리의 자세한 이용 조건은 <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp" target="_blank" rel="noopener">문화체육관광부 안내</a>에서 볼 수 있습니다. 판단이 어려우면 쓰지 않는 편이 안전합니다.</p>
+<ul><li>책이나 인터넷 그림을 그대로 따라 그리는 것도 안 됩니다. 직접 구성해 새로 그리거나 이용 허락을 확인하세요.</li><li><b class="k">링크 공유를 켜거나 파일을 단체방에 올리면 다른 사람과 나누는 것이 됩니다.</b></li><li><b class="k">이름, 연락처 같은 개인정보는 교재에 넣지 마세요.</b></li></ul>
+<p>공공누리의 자세한 이용 조건은 <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp" target="_blank" rel="noopener">문화체육관광부 안내</a>에서 볼 수 있습니다. <b class="k">판단이 어려우면 쓰지 않는 편이 안전합니다.</b></p>
 </section>
 
 <section id="check" data-tab="올리기 전 체크리스트"><h2>올리기 전 체크리스트</h2>
@@ -318,22 +321,33 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--sub);
 <h3 id="contact">궁금한 점과 제휴 문의</h3>
 <p>앱의 <b>내 책상 → 고객센터 → 1:1 문의</b>에서 보내 주세요. 교재를 싣고 싶은 학원, 강사, 저자는 문의 종류에서 ‘제휴·광고’를 고르면 됩니다.</p>
 </section>
-<footer><p><b>열공노트</b> 교재 만들기 안내서</p></footer>
+<footer><p><b>열공노트</b> 교재 만들기 안내서</p><p>홈페이지 <a href="https://enougheffect.kr/yeolgong/">enougheffect.kr/yeolgong</a></p></footer>
 </main></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
-/* 책갈피 메뉴: 본문의 section·h3에서 만들어요 */
+/* 목차: 본문의 section·h3에서 만들어요 */
 const secs=$$('main section'),ol=document.createElement('ol');
 const link=(id,t)=>{const a=document.createElement('a');a.href='#'+id;a.textContent=t;return a};
 for(const s of secs){const li=document.createElement('li'),sub=document.createElement('ol');li.dataset.id=s.id;li.append(link(s.id,s.dataset.tab));for(const h of s.querySelectorAll('h3[id]')){const x=document.createElement('li');x.append(link(h.id,h.textContent));sub.append(x)}if(sub.children.length)li.append(sub);ol.append(li)}
 $('#nav').append(ol);
-const menu=$('#menu'),open=on=>{root.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);if(on)$('#nav a').focus({preventScroll:true})};
-menu.onclick=()=>open(!root.classList.contains('open'));$('#veil').onclick=()=>open(false);$('#nav').onclick=e=>{if(e.target.closest('a'))open(false)};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open')){open(false);menu.focus()}});
-let was='';const spy=()=>{const at=l=>{let r=l[0];for(const e of l)if(e.getBoundingClientRect().top<140)r=e;return r},end=innerHeight+scrollY>=root.scrollHeight-4,s=end?secs.at(-1):at(secs),hs=[...s.querySelectorAll('h3[id]')].filter(h=>h.getBoundingClientRect().top<140),h=hs.at(-1),key=s.id+(h?h.id:'');if(key===was)return;was=key;
- for(const li of ol.children)li.classList.toggle('on',li.dataset.id===s.id);$$('#nav ol ol a').forEach(a=>a.classList.toggle('on',!!h&&a.hash==='#'+h.id));menu.textContent='책갈피 · '+s.dataset.tab;const nav=$('#nav'),cur=(h&&$(`#nav a[href="#${h.id}"]`))||$('#nav li.on a'),y=cur.getBoundingClientRect(),n=nav.getBoundingClientRect();if(y.bottom>n.bottom-20||y.top<n.top+10)nav.scrollTop+=y.top-n.top-n.height/3};
-let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;spy()})}},{passive:true});addEventListener('resize',spy);spy();
+const nav=$('#nav'),menu=$('#menu'),items=[...nav.querySelectorAll('li')],idOf=li=>li.firstChild.hash.slice(1);
+/* 지금 보는 곳 표시. 목차나 본문 링크로 간 곳(picked)은 직접 스크롤하기 전까지 그대로 둬요.
+   그래야 짧은 단계나 맨 아래 장처럼 화면 맨 위까지 못 올라가는 곳도 누른 대로 표시돼요. */
+let picked='',was='';
+const spots=$$('main section, main h3[id]'),top0=parseFloat(getComputedStyle(root).scrollPaddingTop);
+const here=()=>{if(picked)return picked;let id=spots[0].id;for(const e of spots)if(e.getBoundingClientRect().top<=top0+40)id=e.id;return innerHeight+scrollY>=root.scrollHeight-4?spots.at(-1).id:id};
+const show=()=>{const id=here();if(id===was)return;was=id;const sec=document.getElementById(id).closest('section').id;let cur;
+ for(const li of items){const me=idOf(li)===id,on=me||idOf(li)===sec;li.classList.toggle('on',on);if(me){cur=li.firstChild;cur.setAttribute('aria-current','location')}else li.firstChild.removeAttribute('aria-current')}
+ const y=cur.getBoundingClientRect(),n=nav.getBoundingClientRect();if(y.bottom>n.bottom-20||y.top<n.top+10)nav.scrollTop+=y.top-n.top-n.height/3};
+const pick=id=>{if(spots.some(e=>e.id===id)){picked=id;show()}},free=()=>{picked=''};
+const open=on=>{root.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);if(on){const c=nav.querySelector('[aria-current]');nav.scrollTop+=c.getBoundingClientRect().top-nav.getBoundingClientRect().top-120}};
+menu.onclick=()=>open(!root.classList.contains('open'));$('#veil').onclick=()=>open(false);
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){open(false);pick(a.hash.slice(1))}});
+addEventListener('hashchange',()=>pick(location.hash.slice(1)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open')){open(false);menu.focus()}if(/^(Arrow|Page|Home|End| )/.test(e.key))free()});
+addEventListener('wheel',free,{passive:true});addEventListener('touchmove',free,{passive:true});addEventListener('pointerdown',e=>{if(e.target===root)free()}); /* 스크롤 막대 */
+let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;show()})}},{passive:true});addEventListener('resize',show);pick(location.hash.slice(1));show();
 /* 휴대폰에서 표를 줄로 볼 때 칸 이름 (세 칸 표만) */
 $$('.stack').forEach(t=>{const h=t.tHead&&[...t.tHead.rows[0].cells];if(h&&h.length===3)for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{if(i)c.dataset.l=h[i].textContent})});
 /* 체크리스트: 문장을 더하면 저절로 늘어요. 앞의 글자는 저장 열쇠라 바꾸지 마세요 */
