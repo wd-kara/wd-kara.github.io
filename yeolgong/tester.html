@@ -11,9 +11,9 @@
      신청 주소: id="join" 의 href 한 곳. 구글 그룹 yeolgongnote@googlegroups.com 가입 페이지예요
      다운로드 주소: id="download" 의 href 한 곳. 지금은 비공개 테스트 참여 주소예요
      사용 가이드: 따로 페이지가 생기면 <details id="how"> 전체를 <a class="btn" href="주소">열공노트 사용 가이드</a> 로 바꿔요
-     글씨: 본문 17px·줄 간격 1.7 은 enougheffect.kr 본문과 같아요. 색은 --ink 하나 -->
+     글씨: 본문 17px·줄 간격 1.7 은 enougheffect.kr 본문과 같아요. 색은 --ink 하나, 포인트 색(--point)은 남은 날에만 -->
 <style>
-:root{color-scheme:only light;--ink:#333333;--line:#d4d4d4}
+:root{color-scheme:only light;--ink:#333333;--line:#d4d4d4;--point:#0c7a4b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:640px;margin:auto;padding:36px 20px 56px}
@@ -37,7 +37,8 @@ details ol{padding-top:18px;padding-bottom:18px}
 .links{display:grid;gap:12px}
 #now{border:0;border-top:1px solid var(--ink);margin-top:26px;padding-bottom:0}#now small{font-size:15px;font-weight:400;letter-spacing:0}
 #now dl{margin:6px 0 0}#now dl>div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:12px 0}#now dl>div+div{border-top:1px solid var(--line)}#now dt{font-weight:700}#now dd{margin:0}
-#dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:8px 0 2px}#dots i{height:12px;border:1px solid var(--ink);border-radius:3px}#dots .on{background:var(--ink)}
+.dots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin:8px 0 2px}.dots i{height:12px;border:1px solid var(--ink);border-radius:3px}.dots .on{background:var(--ink)}
+#now .left{color:var(--point);font-size:28px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
 footer{border-top:1px solid var(--ink);padding-top:22px}
 </style></head>
 <body><main>
@@ -46,9 +47,7 @@ footer{border-top:1px solid var(--ink);padding-top:22px}
 
 <section id="now" hidden>
   <h2>지금 테스트 현황 <small id="asof"></small></h2>
-  <dl>
-    <div><dt>참여 중</dt><dd><b id="count"></b><div id="dots" aria-hidden="true"></div></dd></div>
-    <div><dt>남은 날</dt><dd id="days"></dd></div>
+  <dl id="rows">
   </dl>
 </section>
 
@@ -144,10 +143,14 @@ footer{border-top:1px solid var(--ink);padding-top:22px}
 const GOAL=12,DAYS=14,DAY=864e5,$=id=>document.getElementById(id),T=typeof TESTER==='object'?TESTER:{};
 const date=t=>{const d=new Date(t);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`};
 if(Number.isInteger(T.joined)){
-  const today=Math.floor((Date.now()+9*36e5)/DAY)*DAY,end=Date.parse(T.start)+DAYS*DAY,left=Math.min(DAYS,Math.round((end-today)/DAY));
-  $('count').textContent=T.joined<GOAL?`${T.joined}명 / ${GOAL}명`:`${T.joined}명 (필요한 ${GOAL}명이 모였어요)`;
-  $('dots').innerHTML=Array.from({length:GOAL},(_,i)=>`<i${i<T.joined?' class="on"':''}></i>`).join('');
-  $('days').innerHTML=T.joined<GOAL?`${GOAL-T.joined}명이 더 모이면 그날부터 ${DAYS}일을 세기 시작해요.`:!(end>0)?`이제부터 ${DAYS}일을 세요.`:left>0?`<b>${left}일</b>만 더 사용해 주세요. (${date(end)}까지)`:`<b>${DAYS}일을 채웠어요.</b> 고맙습니다. 정식 출시할 때까지 계속 사용해 주세요.`;
+  const today=Math.floor((Date.now()+9*36e5)/DAY)*DAY,full=T.joined>=GOAL,start=full?Date.parse(T.start):NaN,on=start>=0;
+  const past=on?Math.max(0,Math.min(DAYS,Math.round((today-start)/DAY))):0,left=DAYS-past,end=(on?start:today)+DAYS*DAY,last=Date.parse(T.last||(full?T.start:''));
+  const dots=(n,all)=>`<div class="dots" aria-hidden="true">${Array.from({length:all},(_,i)=>`<i${i<n?' class="on"':''}></i>`).join('')}</div>`;
+  const rows=[['참여 중',`<b>${T.joined}명 / ${GOAL}명</b>${full?' 모두 모였어요':''}${dots(T.joined,GOAL)}`]];
+  if(last>=0)rows.push(['마지막 참여',`${date(last)}에 ${T.joined}번째 테스터가 참여했어요.`]);
+  rows.push(['진행',on?`<b>${DAYS}일 중 ${past}일</b> 지났어요${dots(past,DAYS)}`:full?`이제부터 ${DAYS}일을 세요.`:`아직 시작 전이에요. ${GOAL-T.joined}명이 더 모이면 그날부터 ${DAYS}일을 세요.`]);
+  rows.push(['남은 날',left?`<div class="left">${left}일</div>${on?`<b>${date(end)}</b>까지 사용해 주세요.`:`오늘 ${GOAL}명이 모이면 ${date(end)}까지예요.`}`:`<div class="left">${DAYS}일을 채웠어요</div>${date(end)}에 끝났어요. 고맙습니다. 정식 출시할 때까지 계속 사용해 주세요.`]);
+  $('rows').innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('asof').textContent=T.asOf?`${/^\d/.test(T.asOf)?date(Date.parse(T.asOf))+' 기준':T.asOf}`:'';
   $('now').hidden=false;
 }
