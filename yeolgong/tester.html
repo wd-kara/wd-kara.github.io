@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>열공노트 테스터 가이드</title>
-<meta name="claude:search" content="열공노트 앱의 비공개 테스트에 참여하는 분을 위한 한 페이지 안내. 계정 확인, 구글 플레이 다운로드 버튼, 경고가 나올 때, 설치가 안 될 때, 14일 동안 할 일과 간단한 사용법이 있어요. 흰 바탕에 글과 선, 테두리 버튼으로 된 테스터 안내문, 설치 안내 페이지예요.">
+<meta name="claude:search" content="열공노트 앱의 비공개 테스트에 참여하는 분을 위한 한 페이지 안내. 계정 확인, 구글 플레이 다운로드 버튼, 경고가 나올 때, 설치가 안 될 때, 정식 출시 때까지 할 일과 간단한 사용법이 있어요. 흰 바탕에 글과 선, 테두리 버튼으로 된 테스터 안내문, 설치 안내 페이지예요.">
 <meta name="description" content="열공노트 테스터를 위한 설치와 참여 안내">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- 고치는 법
+     테스트 현황 숫자: tester-status.js 한 곳. 참여 인원과 시작한 날만 적으면 돼요
+     신청 주소: id="join" 의 href 한 곳. 구글 그룹 yeolgongnote@googlegroups.com 가입 페이지예요
      다운로드 주소: id="download" 의 href 한 곳. 지금은 비공개 테스트 참여 주소예요
      사용 가이드: 따로 페이지가 생기면 <details id="how"> 전체를 <a class="btn" href="주소">열공노트 사용 가이드</a> 로 바꿔요
      글씨: 본문 17px·줄 간격 1.7 은 enougheffect.kr 본문과 같아요. 색은 --ink 하나 -->
@@ -28,25 +30,48 @@ a{color:inherit;text-underline-offset:4px}
 @media(hover:hover){.btn:hover,summary:hover{background:#f7f7f7}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#download{border-width:2px;margin:16px 0}
+#join,#download{border-width:2px;margin:16px 0}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
 details[open] summary svg{transform:rotate(180deg)}
 details ol{padding-top:18px;padding-bottom:18px}
 .links{display:grid;gap:12px}
+#now{border:0;border-top:1px solid var(--ink);margin-top:26px;padding-bottom:0}#now small{font-size:15px;font-weight:400;letter-spacing:0}
+#now dl{margin:6px 0 0}#now dl>div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:12px 0}#now dl>div+div{border-top:1px solid var(--line)}#now dt{font-weight:700}#now dd{margin:0}
+#dots{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:8px 0 2px}#dots i{height:12px;border:1px solid var(--ink);border-radius:3px}#dots .on{background:var(--ink)}
 footer{border-top:1px solid var(--ink);padding-top:22px}
 </style></head>
 <body><main>
 <h1>열공노트 테스터 가이드</h1>
-<p>열공노트 테스트에 함께해 주셔서 고맙습니다. 아래 순서대로 설치해 주세요.</p>
+<p>열공노트 테스트에 함께해 주셔서 고맙습니다. 아래 순서대로 신청하고 설치해 주세요.</p>
+
+<section id="now" hidden>
+  <h2>지금 테스트 현황 <small id="asof"></small></h2>
+  <dl>
+    <div><dt>참여 중</dt><dd><b id="count"></b><div id="dots" aria-hidden="true"></div></dd></div>
+    <div><dt>남은 날</dt><dd id="days"></dd></div>
+  </dl>
+</section>
 
 <section class="first">
-  <h2>1. 로그인 계정 확인</h2>
-  <p>Play 스토어에 <b>테스터로 신청한 Gmail 계정</b>으로 로그인되어 있는지 확인해 주세요. 다른 계정이면 앱을 받을 수 없어요.</p>
+  <h2>1. 테스터 신청방법</h2>
+  <p>신청서는 따로 없어요. <b>열공노트 구글 그룹에 가입</b>하면 신청이 끝나요.</p>
+  <a class="btn" id="join" href="https://groups.google.com/g/yeolgongnote">구글 그룹 가입하러 가기<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 5 5 5-5 5"/></svg></a>
+  <ol>
+    <li>휴대폰 Play 스토어에서 쓰는 <b>Gmail 계정</b>으로 로그인해 주세요.</li>
+    <li>열린 페이지에서 <b>[그룹 가입]</b>을 눌러 주세요. 영어로 나오면 <b>[Join group]</b>이에요.</li>
+    <li>가입한 뒤 <b>액세스할 권한이 없다</b>고 나와도 정상이에요. 신청은 끝났으니 아래 순서대로 앱을 받아 주세요.</li>
+  </ol>
+  <p style="margin-top:10px">전에 이메일로 신청하신 분도 그룹에 한 번 가입해 주세요.</p>
+</section>
+
+<section>
+  <h2>2. 로그인 계정 확인</h2>
+  <p>Play 스토어에 <b>그룹에 가입한 Gmail 계정</b>으로 로그인되어 있는지 확인해 주세요. 다른 계정이면 앱을 받을 수 없어요.</p>
   <p>Play 스토어 오른쪽 위 프로필 사진을 누르면 계정을 확인하고 바꿀 수 있어요.</p>
 </section>
 
 <section>
-  <h2>2. 앱 다운로드</h2>
+  <h2>3. 앱 다운로드</h2>
   <a class="btn" id="download" href="https://play.google.com/apps/testing/kr.yeolgong.note">다운로드 페이지로 가기<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 17h12"/></svg></a>
   <p>열린 페이지에서 파란 <b>[테스터 되기]</b> 버튼을 누르고, 다음 화면의 다운로드 링크를 눌러 Play 스토어에서 설치해 주세요.</p>
   <p>영어로 나오면 파란 <b>[Become a tester]</b> 버튼을 누르세요.</p>
@@ -60,16 +85,16 @@ footer{border-top:1px solid var(--ink);padding-top:22px}
 <section>
   <h2>앱을 사용할 수 없다고 나오면</h2>
   <ol>
-    <li>다운로드 페이지를 연 인터넷 앱과 Play 스토어가 모두 신청한 계정인지 확인해 주세요.</li>
-    <li>계정이 맞다면 테스터 등록이 아직 반영되지 않았을 수 있어요. 몇 시간 뒤 다시 열어 주세요.</li>
-    <li>그래도 안 되면 신청한 Gmail 주소와 화면 사진을 이메일로 보내 주세요.</li>
+    <li>다운로드 페이지를 연 인터넷 앱과 Play 스토어가 모두 그룹에 가입한 계정인지 확인해 주세요.</li>
+    <li>계정이 맞다면 그룹 가입이 아직 반영되지 않았을 수 있어요. 몇 시간 뒤 다시 열어 주세요.</li>
+    <li>그래도 안 되면 그룹에 가입한 Gmail 주소와 화면 사진을 이메일로 보내 주세요.</li>
   </ol>
 </section>
 
 <section>
-  <h2>14일 동안 부탁드려요</h2>
+  <h2>정식 출시할 때까지 부탁드려요</h2>
   <ul>
-    <li>테스트가 끝날 때까지 앱을 삭제하지 말아 주세요.</li>
+    <li>14일을 채운 뒤에도 정식 출시할 때까지 테스트에서 나가거나 앱을 삭제하지 말아 주세요.</li>
     <li>2~3일에 한 번 앱을 열어 문제를 몇 개 풀어 주세요.</li>
     <li>불편한 점은 앱의 내 책상 &gt; 고객센터 &gt; 1:1 문의로 알려 주세요.</li>
   </ul>
@@ -94,4 +119,21 @@ footer{border-top:1px solid var(--ink);padding-top:22px}
 </section>
 
 <footer>문의 <a href="mailto:enougheffect.hq@gmail.com">enougheffect.hq@gmail.com</a><br>홈페이지 <a href="https://enougheffect.kr/yeolgong/">enougheffect.kr/yeolgong</a></footer>
-</main></body></html>
+</main>
+<script src="tester-status.js"></script>
+<script>
+{
+/* 구글 기준: 12명이 함께 모인 날부터 14일. 날짜는 한국 시간으로 세요 */
+const GOAL=12,DAYS=14,DAY=864e5,$=id=>document.getElementById(id),T=typeof TESTER==='object'?TESTER:{};
+const date=t=>{const d=new Date(t);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`};
+if(Number.isInteger(T.joined)){
+  const today=Math.floor((Date.now()+9*36e5)/DAY)*DAY,end=Date.parse(T.start)+DAYS*DAY,left=Math.min(DAYS,Math.round((end-today)/DAY));
+  $('count').textContent=T.joined<GOAL?`${T.joined}명 / ${GOAL}명`:`${T.joined}명 (필요한 ${GOAL}명이 모였어요)`;
+  $('dots').innerHTML=Array.from({length:GOAL},(_,i)=>`<i${i<T.joined?' class="on"':''}></i>`).join('');
+  $('days').innerHTML=T.joined<GOAL?`${GOAL-T.joined}명이 더 모이면 그날부터 ${DAYS}일을 세기 시작해요.`:!(end>0)?`이제부터 ${DAYS}일을 세요.`:left>0?`<b>${left}일</b>만 더 사용해 주세요. (${date(end)}까지)`:`<b>${DAYS}일을 채웠어요.</b> 고맙습니다. 정식 출시할 때까지 계속 사용해 주세요.`;
+  $('asof').textContent=T.asOf?`${/^\d/.test(T.asOf)?date(Date.parse(T.asOf))+' 기준':T.asOf}`:'';
+  $('now').hidden=false;
+}
+}
+</script>
+</body></html>
