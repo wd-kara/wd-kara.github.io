@@ -11,7 +11,7 @@
      신청 주소: id="join" 의 href 한 곳. 구글 그룹 yeolgongnote@googlegroups.com 가입 페이지예요
      다운로드 주소: id="download" 의 href 한 곳. 지금은 비공개 테스트 참여 주소예요
      사용 가이드: 따로 페이지가 생기면 <details id="how"> 전체를 <a class="btn" href="주소">열공노트 사용 가이드</a> 로 바꿔요
-     글씨: 본문 17px·줄 간격 1.7 은 enougheffect.kr 본문과 같아요. 색은 --ink 하나, 포인트 색(--point)은 남은 날에만 -->
+     글씨: 꼭 필요한 내용은 본문 17px·줄 간격 1.7 (enougheffect.kr 본문과 같아요), 자세한 내용은 class="more" 15px. 색은 --ink 하나, 포인트 색(--point)은 남은 날에만 -->
 <style>
 :root{color-scheme:only light;--ink:#333333;--line:#d4d4d4;--point:#0c7a4b}
 *{box-sizing:border-box;min-width:0}
@@ -23,7 +23,9 @@ h2{font-size:21px;font-weight:700;line-height:1.4;letter-spacing:-.02em;margin-b
 h1+p{margin-top:12px}p+p{margin-top:10px}
 section{border-top:1px solid var(--line);padding:26px 0}
 .first{margin-top:26px;border-top-color:var(--ink)}
-ol,ul{padding-left:1.35em}li+li{margin-top:6px}
+ol,ul{padding-left:1.35em}p+ol,p+ul{margin-top:10px}ol+p,ul+p,ul+ul{margin-top:10px}
+.more{font-size:15px;line-height:1.65}.more li+li{margin-top:4px}
+li+li{margin-top:6px}
 a{color:inherit;text-underline-offset:4px}
 .btn,summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:12px 20px;border:1px solid var(--ink);border-radius:10px;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn:active,summary:active{background:#f3f3f3}
@@ -53,68 +55,74 @@ footer{border-top:1px solid var(--ink);padding-top:22px}
 
 <section class="first">
   <h2>1. 테스터 신청방법</h2>
-  <p>신청서는 따로 없어요. <b>열공노트 구글 그룹에 가입</b>하면 신청이 끝나요.</p>
+  <p>신청서는 따로 없어요. <b>구글 그룹에 가입</b>하고, 같은 Gmail로 3번의 <b>[테스터 되기]</b>까지 눌러야 참여가 끝나요.</p>
   <a class="btn" id="join" href="https://groups.google.com/g/yeolgongnote">구글 그룹 가입하러 가기<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 5 5 5-5 5"/></svg></a>
   <ol>
     <li>휴대폰 Play 스토어에서 쓰는 <b>Gmail 계정</b>으로 로그인해 주세요.</li>
-    <li>열린 페이지에서 <b>[그룹 가입]</b>을 눌러 주세요. 영어로 나오면 <b>[Join group]</b>이에요.</li>
-    <li>가입했으면 신청이 끝났어요. 그룹 화면은 닫고, 아래 순서대로 앱을 받아 주세요. 그룹에 글이 없어도 정상이에요.</li>
+    <li>열린 페이지에서 <b>[그룹 가입]</b>을 누르고, 아래 순서로 넘어가 주세요.</li>
   </ol>
-  <p style="margin-top:10px">전에 이메일로 신청하신 분도 그룹에 한 번 가입해 주세요.</p>
+  <p>전에 이메일로 신청하신 분도 그룹에 한 번 가입해 주세요.</p>
+  <p class="more">영어로 나오면 [Join group]을 누르세요. 그룹에 글이 없어도 정상이에요.</p>
 </section>
 
 <section>
   <h2>2. 로그인 계정 확인</h2>
   <p>Play 스토어에 <b>그룹에 가입한 Gmail 계정</b>으로 로그인되어 있는지 확인해 주세요. 다른 계정이면 앱을 받을 수 없어요.</p>
-  <p>Play 스토어 오른쪽 위 프로필 사진을 누르면 계정을 확인하고 바꿀 수 있어요.</p>
+  <p class="more">Play 스토어 오른쪽 위 프로필 사진을 누르면 계정을 확인하고 바꿀 수 있어요.</p>
 </section>
 
 <section>
-  <h2>3. 앱 다운로드</h2>
+  <h2>3. 테스터 되기와 앱 다운로드</h2>
   <a class="btn" id="download" href="https://play.google.com/apps/testing/kr.yeolgong.note">다운로드 페이지로 가기<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 17h12"/></svg></a>
-  <p>열린 페이지에서 파란 <b>[테스터 되기]</b> 버튼을 누르고, 다음 화면의 다운로드 링크를 눌러 Play 스토어에서 설치해 주세요.</p>
-  <p>영어로 나오면 파란 <b>[Become a tester]</b> 버튼을 누르세요.</p>
+  <p>열린 페이지에서 파란 <b>[테스터 되기]</b> 버튼을 꼭 눌러 주세요. 그룹 가입만으로는 테스트 인원에 들어가지 않아요.</p>
+  <p>그다음 화면의 다운로드 링크를 눌러 Play 스토어에서 설치해 주세요.</p>
+  <p class="more">영어로 나오면 파란 [Become a tester] 버튼을 누르세요.</p>
 </section>
 
 <section id="agree">
   <h2>4. 구글 로그인과 권한 동의</h2>
   <p>앱에서 <b>[Google 계정으로 로그인]</b>을 누르면 구글의 권한 동의 화면이 나와요. <b>Google Drive 칸까지 빠짐없이 모두 체크</b>하고 [계속]을 눌러 주세요.</p>
-  <p>모두 동의해야 내 구글 드라이브에 열공노트 폴더가 생기고, 교재를 다운로드할 수 있어요. 열공노트는 직접 만든 파일만 볼 수 있고, 드라이브의 다른 파일은 볼 수 없어요.</p>
+  <p class="more">모두 동의해야 내 구글 드라이브에 열공노트 폴더가 생기고, 교재를 다운로드할 수 있어요. 열공노트는 직접 만든 파일만 볼 수 있고, 드라이브의 다른 파일은 볼 수 없어요.</p>
+</section>
+
+<section id="days">
+  <h2>5. 14일 테스트 참여</h2>
+  <p>사전 테스트 중에는 편하게 이용해 주세요. 12명이 모이고 이 페이지 맨 위 현황에서 <b>14일 스타트가 열리면, 종료일까지 꼭 테스트에 참여해 주세요.</b></p>
+  <ul>
+    <li><b>앱에 로그인해서</b> 교재, 학습카드, 문제 풀기까지 여러 기능을 두루 써 주세요.</li>
+    <li>14일을 채운 뒤에도 <b>정식 출시할 때까지</b> 테스트에서 나가거나 앱을 삭제하지 말아 주세요.</li>
+  </ul>
+  <ul class="more">
+    <li>2~3일에 한 번 앱을 열어 문제를 몇 개 풀어 주세요.</li>
+    <li>불편한 점은 앱의 내 책상 &gt; 고객센터 &gt; 1:1 문의로 알려 주세요.</li>
+    <li>테스트 기간에는 모든 기능이 무료예요.</li>
+  </ul>
 </section>
 
 <section id="agree-again">
   <h2>동의 체크를 빠뜨렸다면</h2>
-  <p>교재가 다운로드되지 않고 로그인 창이 다시 나오면 체크가 빠졌을 수 있어요. 이렇게 다시 동의해 주세요.</p>
-  <ol style="margin-top:10px">
+  <p>교재가 다운로드되지 않고 로그인 창이 다시 나오면 아래 순서로 다시 동의해 주세요.</p>
+  <p><b>이미 만든 학습카드나 직접 넣은 교재가 있다면 로그아웃하지 말고</b> 먼저 맨 아래 이메일로 문의해 주세요. 저장되지 않은 자료가 지워질 수 있어요.</p>
+  <ol class="more">
     <li>교재의 <b>[받기]</b>나 내 책상 맨 위의 계정 칸을 눌러 로그인 창을 열어요.</li>
     <li><b>[다시 허용하기]</b>가 보이면 눌러요. 안 보이면 <b>[로그아웃]</b>을 누른 뒤 [Google 계정으로 로그인]을 다시 눌러요.</li>
     <li>동의 화면에서 Google Drive 칸까지 모두 체크하고 [계속]을 눌러요.</li>
   </ol>
-  <p style="margin-top:10px"><b>이미 만든 학습카드나 직접 넣은 교재가 있다면 로그아웃하지 말고</b> 먼저 아래 이메일로 문의해 주세요. 저장되지 않은 자료가 지워질 수 있어요.</p>
 </section>
 
 <section>
   <h2>검증되지 않은 앱이라는 경고가 나오면</h2>
-  <p>열공노트는 정식 출시 전 테스트 중인 앱이라 이런 경고가 나올 수 있어요. 위 버튼을 눌러 구글 플레이에서 받으셨다면 안심하고 계속하셔도 됩니다.</p>
+  <p>위 버튼을 눌러 구글 플레이에서 받으셨다면 안심하고 계속하셔도 됩니다.</p>
+  <p class="more">열공노트는 정식 출시 전 테스트 중인 앱이라 이런 경고가 나올 수 있어요.</p>
 </section>
 
 <section>
   <h2>앱을 사용할 수 없다고 나오면</h2>
-  <ol>
-    <li>다운로드 페이지를 연 인터넷 앱과 Play 스토어가 모두 그룹에 가입한 계정인지 확인해 주세요.</li>
+  <p>다운로드 페이지를 연 인터넷 앱과 Play 스토어가 모두 <b>그룹에 가입한 계정</b>인지 확인해 주세요.</p>
+  <ul class="more">
     <li>계정이 맞다면 그룹 가입이 아직 반영되지 않았을 수 있어요. 몇 시간 뒤 다시 열어 주세요.</li>
     <li>그래도 안 되면 그룹에 가입한 Gmail 주소와 화면 사진을 이메일로 보내 주세요.</li>
-  </ol>
-</section>
-
-<section>
-  <h2>정식 출시할 때까지 부탁드려요</h2>
-  <ul>
-    <li>14일을 채운 뒤에도 정식 출시할 때까지 테스트에서 나가거나 앱을 삭제하지 말아 주세요.</li>
-    <li>2~3일에 한 번 앱을 열어 문제를 몇 개 풀어 주세요.</li>
-    <li>불편한 점은 앱의 내 책상 &gt; 고객센터 &gt; 1:1 문의로 알려 주세요.</li>
   </ul>
-  <p style="margin-top:10px">테스트 기간에는 모든 기능이 무료예요.</p>
 </section>
 
 <section>
