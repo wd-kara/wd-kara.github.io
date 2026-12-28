@@ -4,4 +4,4 @@
            중간에 12명보다 적어지면 joined만 고치세요. 다시 모이면 그날로 start를 바꿔요.
    last    가장 최근에 참여한 날. 모르면 '' (그 줄이 안 보여요)
    asOf    숫자를 확인한 날 */
-const TESTER = { joined: 5, last: '2026-12-27', start: '', asOf: '2026-12-27' };
+const TESTER = { joined: 7, last: '2026-12-28', start: '', asOf: '2026-12-28' };
