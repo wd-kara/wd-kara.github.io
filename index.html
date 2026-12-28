@@ -47,7 +47,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .mail{display:inline-block;margin-top:30px;font-size:clamp(23px,5vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1.25}
 /* 쪽지 폼 */
 [hidden]{display:none!important}
-.ask{max-width:720px;margin-top:clamp(28px,4vw,48px);display:grid;gap:30px}
+.ask{max-width:720px;margin-top:clamp(28px,4vw,48px)}.ask,.ask .col{display:grid;gap:30px;align-content:start}
 .ask fieldset{border:0;margin:0;padding:0}.ask legend,.ask .q{display:block;padding:0;margin-bottom:10px;font-size:18px;font-weight:700}
 .ask small{font-size:15px;font-weight:400;color:var(--sub)}
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
@@ -65,6 +65,9 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .agree{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}.agree input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink)}
 .ask button{min-height:58px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer}.ask button:disabled{background:#6b6b6b;cursor:default}
 .ask [role=status]{font-weight:600}.ask [role=status]:empty{display:none}.ask .bad{color:#c2330f}
+/* 넓은 화면: 선택은 왼쪽, 입력은 오른쪽 */
+@media(min-width:960px){.ask{max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);align-items:start}.ask .col:first-child{position:sticky;top:100px}.ask .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media(max-width:959px){.ask .two{display:grid;gap:30px}}
 .trap{position:absolute;left:-9999px}
 .done h2{font-size:clamp(26px,4vw,40px)}.done{margin-top:clamp(28px,4vw,48px)}.done p{margin-top:12px}
 .or{margin-top:36px;color:var(--sub);font-size:16px}
@@ -127,20 +130,26 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 <section class="view" id="contact">
   <h1>쪽지</h1><p class="lead">제휴, 교재 제작, 개발 문의를 남겨 주시면 메일로 답해 드려요.</p>
   <form class="ask" id="ask" novalidate hidden>
+    <div class="col">
     <fieldset><legend>보내는 분</legend><div class="pick">
       <label><input type="radio" name="who" value="개인" checked><span>개인</span></label>
       <label><input type="radio" name="who" value="회사·기관"><span>회사·기관</span></label>
     </div></fieldset>
-    <fieldset><legend>문의 종류</legend><div class="pick">
-      <label><input type="radio" name="kind" value="제휴"><span>제휴</span></label>
-      <label><input type="radio" name="kind" value="교재 제작"><span>교재 제작</span></label>
-      <label><input type="radio" name="kind" value="웹·앱 개발"><span>웹·앱 개발</span></label>
-      <label><input type="radio" name="kind" value="광고"><span>광고</span></label>
-      <label><input type="radio" name="kind" value="앱 사용"><span>앱 사용</span></label>
-      <label><input type="radio" name="kind" value="기타"><span>기타</span></label>
+    <fieldset><legend>문의 종류 <small>(여러 개 선택 가능)</small></legend><div class="pick">
+      <label><input type="checkbox" name="kind" value="제휴"><span>제휴</span></label>
+      <label><input type="checkbox" name="kind" value="교재 제작"><span>교재 제작</span></label>
+      <label><input type="checkbox" name="kind" value="웹사이트 제작"><span>웹사이트 제작</span></label>
+      <label><input type="checkbox" name="kind" value="앱 개발"><span>앱 개발</span></label>
+      <label><input type="checkbox" name="kind" value="광고"><span>광고</span></label>
+      <label><input type="checkbox" name="kind" value="앱 사용"><span>앱 사용</span></label>
+      <label><input type="checkbox" name="kind" value="기타"><span>기타</span></label>
     </div></fieldset>
+    </div>
+    <div class="col">
+    <div class="two">
     <div><label class="q" for="ask-name" id="ask-name-q">이름 <small>(선택)</small></label><input type="text" id="ask-name" name="name" maxlength="80" autocomplete="name"></div>
     <div><label class="q" for="ask-email">답변 받을 이메일</label><input type="email" id="ask-email" name="email" maxlength="120" autocomplete="email" inputmode="email"></div>
+    </div>
     <div><label class="q" for="ask-body">내용</label><textarea id="ask-body" name="body" maxlength="5000"></textarea></div>
     <div><label class="q" for="ask-file">제안서 파일 <small>(선택)</small></label><input type="file" id="ask-file" aria-describedby="ask-file-hint"><p class="hint" id="ask-file-hint"></p></div>
     <div class="trap" aria-hidden="true"><label>비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -156,6 +165,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
     </div>
     <p role="status" id="ask-msg"></p>
     <button type="submit">보내기</button>
+    </div>
   </form>
   <div class="done" id="ask-done" tabindex="-1" hidden><h2>잘 받았어요</h2><p>적어 주신 이메일로 답해 드릴게요.</p></div>
   <p class="or" id="ask-or" hidden>메일로 보내셔도 돼요. <a href="mailto:enougheffect.hq@gmail.com">enougheffect.hq@gmail.com</a></p>
@@ -182,11 +192,12 @@ if(ENDPOINT){form.hidden=$('ask-or').hidden=false;$('ask-mail').hidden=true}
 $('ask-file').accept=EXT.map(x=>'.'+x).join();
 $('ask-file-hint').textContent=`PDF, PPT, 워드, 한글, 엑셀, 이미지 파일 1개, ${MAX_MB}MB까지. 더 큰 파일은 공유 링크를 내용에 적어 주세요.`;
 const say=(t,bad)=>{msg.textContent=t;msg.className=bad?'bad':''};
+const kinds=()=>[...el.kind].filter(x=>x.checked).map(x=>x.value);
 const company=()=>el.who.value!=='개인';
 const label=()=>{$('ask-name-q').innerHTML=company()?'회사와 담당자 이름':'이름 <small>(선택)</small>'};
 el.who.forEach(r=>r.addEventListener('change',label));label();
 const check=()=>{const f=$('ask-file').files[0];
-  if(!el.kind.value)return['문의 종류를 골라 주세요.',el.kind[0]];
+  if(!kinds().length)return['문의 종류를 골라 주세요.',el.kind[0]];
   if(company()&&!el.name.value.trim())return['회사와 담당자 이름을 적어 주세요.',$('ask-name')];
   if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(el.email.value.trim()))return['답변 받을 이메일 주소를 확인해 주세요.',el.email];
   if(!el.body.value.trim())return['내용을 적어 주세요.',el.body];
@@ -220,7 +231,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
   try{
     if(!received){
       id=id||crypto.randomUUID();
-      r=await post({action:'send',id,who:el.who.value,kind:el.kind.value,name:el.name.value,email:el.email.value,body:el.body.value,website:el.website.value,agree:el.agree.checked,file:f?{name:f.name,size:f.size}:null});
+      r=await post({action:'send',id,who:el.who.value,kind:kinds(),name:el.name.value,email:el.email.value,body:el.body.value,website:el.website.value,agree:el.agree.checked,file:f?{name:f.name,size:f.size}:null});
       if(r.ok){received=true;[...el].forEach(x=>{if(x!==btn)x.disabled=true})}
     }
     if(received)r=f?await sendFile(f):{ok:true};
