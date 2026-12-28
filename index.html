@@ -9,6 +9,7 @@
      화면: <section class="view" id="이름"> 하나가 화면 하나, 주소는 enougheffect.kr/#이름, 메뉴는 nav 에 한 줄
      앱 추가: #playground 의 <article class="app"> 복사, --app 은 그 앱의 대표색
      소식 추가: #news 의 <li> 를 맨 위에 복사. 사업자 정보: 등록 뒤 #company 의 주석 자리
+     쪽지 폼: 아래 스크립트의 ENDPOINT(접수 주소), MAX_MB(첨부 크기, 접수 스크립트의 MAX_MB 와 같게)
      올리기: tools/build-company-site.sh -->
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#111;--sub:#5c5c5c;--hot:#e8431a}
@@ -44,6 +45,29 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 #news li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--sub)}
 #news time,#news p{color:var(--sub)}#news b{font-size:20px;line-height:1.45}
 .mail{display:inline-block;margin-top:30px;font-size:clamp(23px,5vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1.25}
+/* 쪽지 폼 */
+[hidden]{display:none!important}
+.ask{max-width:720px;margin-top:clamp(28px,4vw,48px);display:grid;gap:30px}
+.ask fieldset{border:0;margin:0;padding:0}.ask legend,.ask .q{display:block;padding:0;margin-bottom:10px;font-size:18px;font-weight:700}
+.ask small{font-size:15px;font-weight:400;color:var(--sub)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #8a8a8a;border-radius:12px;font-weight:600}
+.pick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--hot);outline-offset:3px}
+.ask input[type=text],.ask input[type=email],.ask textarea{display:block;width:100%;min-height:52px;padding:12px 16px;border:1px solid #8a8a8a;border-radius:12px;background:#fff;color:inherit;font:inherit}
+.ask textarea{min-height:190px;resize:vertical}
+.ask input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #8a8a8a;border-radius:12px;font:inherit;font-size:16px}
+.ask input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding:0 16px;border:0;border-radius:8px;background:#ececec;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.ask .hint{margin-top:8px;font-size:15px;color:var(--sub)}
+.terms{margin:0 0 14px;padding:16px 18px;background:#f5f5f5;border-radius:12px;font-size:15px;line-height:1.65}
+.terms dt{float:left;clear:left;width:5.5em;font-weight:700}.terms dd{margin:0 0 4px 5.5em}
+.agree{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer}.agree input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink)}
+.ask button{min-height:58px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer}.ask button:disabled{background:#6b6b6b;cursor:default}
+.ask [role=status]{font-weight:600}.ask [role=status]:empty{display:none}.ask .bad{color:#c2330f}
+.trap{position:absolute;left:-9999px}
+.done h2{font-size:clamp(26px,4vw,40px)}.done{margin-top:clamp(28px,4vw,48px)}.done p{margin-top:12px}
+.or{margin-top:36px;color:var(--sub);font-size:16px}
 @media(max-width:720px){.intro,.name{grid-template-columns:minmax(0,1fr)}#company h1{font-size:34px}.app{grid-template-columns:minmax(0,1fr)}.go{margin-bottom:6px}.app img{width:min(80%,290px)}#news li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:400px){header{gap:10px}.logo svg{height:18px}nav{gap:11px}nav a{font-size:15px}}
 </style></head>
@@ -101,8 +125,41 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 </section>
 
 <section class="view" id="contact">
-  <h1>쪽지</h1><p class="lead">개발, 교재 제휴, 광고, 앱 사용 문의를 메일로 받아요.</p>
-  <a class="mail" href="mailto:enougheffect.hq@gmail.com">enougheffect.hq<wbr>@gmail.com</a>
+  <h1>쪽지</h1><p class="lead">제휴, 교재 제작, 개발 문의를 남겨 주시면 메일로 답해 드려요.</p>
+  <form class="ask" id="ask" novalidate hidden>
+    <fieldset><legend>보내는 분</legend><div class="pick">
+      <label><input type="radio" name="who" value="개인" checked><span>개인</span></label>
+      <label><input type="radio" name="who" value="회사·기관"><span>회사·기관</span></label>
+    </div></fieldset>
+    <fieldset><legend>문의 종류</legend><div class="pick">
+      <label><input type="radio" name="kind" value="제휴"><span>제휴</span></label>
+      <label><input type="radio" name="kind" value="교재 제작"><span>교재 제작</span></label>
+      <label><input type="radio" name="kind" value="웹·앱 개발"><span>웹·앱 개발</span></label>
+      <label><input type="radio" name="kind" value="광고"><span>광고</span></label>
+      <label><input type="radio" name="kind" value="앱 사용"><span>앱 사용</span></label>
+      <label><input type="radio" name="kind" value="기타"><span>기타</span></label>
+    </div></fieldset>
+    <div><label class="q" for="ask-name" id="ask-name-q">이름 <small>(선택)</small></label><input type="text" id="ask-name" name="name" maxlength="80" autocomplete="name"></div>
+    <div><label class="q" for="ask-email">답변 받을 이메일</label><input type="email" id="ask-email" name="email" maxlength="120" autocomplete="email" inputmode="email"></div>
+    <div><label class="q" for="ask-body">내용</label><textarea id="ask-body" name="body" maxlength="5000"></textarea></div>
+    <div><label class="q" for="ask-file">제안서 파일 <small>(선택)</small></label><input type="file" id="ask-file" aria-describedby="ask-file-hint"><p class="hint" id="ask-file-hint"></p></div>
+    <div class="trap" aria-hidden="true"><label>비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div>
+      <dl class="terms">
+        <dt>목적</dt><dd>문의 확인과 답변</dd>
+        <dt>항목</dt><dd>이메일, 보내는 분 구분, 문의 종류와 내용. 적거나 첨부하신 경우 이름과 파일</dd>
+        <dt>보관 기간</dt><dd>답변이 끝난 뒤 최대 1년</dd>
+        <dt>거부할 권리</dt><dd>동의하지 않으셔도 되지만, 그러면 폼으로 문의를 받을 수 없어요.</dd>
+      </dl>
+      <label class="agree"><input type="checkbox" name="agree"><span>개인정보 수집·이용에 동의해요 (필수)</span></label>
+      <p class="hint"><a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침 보기</a> · 만 14세 미만이라면 보호자가 보내 주세요.</p>
+    </div>
+    <p role="status" id="ask-msg"></p>
+    <button type="submit">보내기</button>
+  </form>
+  <div class="done" id="ask-done" tabindex="-1" hidden><h2>잘 받았어요</h2><p>적어 주신 이메일로 답해 드릴게요.</p></div>
+  <p class="or" id="ask-or" hidden>메일로 보내셔도 돼요. <a href="mailto:enougheffect.hq@gmail.com">enougheffect.hq@gmail.com</a></p>
+  <a class="mail" id="ask-mail" href="mailto:enougheffect.hq@gmail.com">enougheffect.hq<wbr>@gmail.com</a>
 </section>
 
 <script>
@@ -113,6 +170,67 @@ const show=()=>{const v=views.find(x=>'#'+x.id===location.hash)||views[0];
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo(0,0)};
 addEventListener('hashchange',show);show();
+}
+{ // 쪽지 폼. ENDPOINT 가 비어 있으면 폼 대신 메일 주소만 보입니다.
+const ENDPOINT='';
+const MAX_MB=30;
+const EXT=['pdf','ppt','pptx','doc','docx','hwp','hwpx','xls','xlsx','jpg','jpeg','png'];
+const CHUNK=6*1024*1024; // 256KB의 배수여야 함
+const $=id=>document.getElementById(id),form=$('ask'),msg=$('ask-msg'),btn=form.querySelector('button'),el=form.elements;
+let id=null,received=false,busy=false; // received: 내용은 접수됐고 파일만 남은 상태
+if(ENDPOINT){form.hidden=$('ask-or').hidden=false;$('ask-mail').hidden=true}
+$('ask-file').accept=EXT.map(x=>'.'+x).join();
+$('ask-file-hint').textContent=`PDF, PPT, 워드, 한글, 엑셀, 이미지 파일 1개, ${MAX_MB}MB까지. 더 큰 파일은 공유 링크를 내용에 적어 주세요.`;
+const say=(t,bad)=>{msg.textContent=t;msg.className=bad?'bad':''};
+const company=()=>el.who.value!=='개인';
+const label=()=>{$('ask-name-q').innerHTML=company()?'회사와 담당자 이름':'이름 <small>(선택)</small>'};
+el.who.forEach(r=>r.addEventListener('change',label));label();
+const check=()=>{const f=$('ask-file').files[0];
+  if(!el.kind.value)return['문의 종류를 골라 주세요.',el.kind[0]];
+  if(company()&&!el.name.value.trim())return['회사와 담당자 이름을 적어 주세요.',$('ask-name')];
+  if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(el.email.value.trim()))return['답변 받을 이메일 주소를 확인해 주세요.',el.email];
+  if(!el.body.value.trim())return['내용을 적어 주세요.',el.body];
+  if(f&&!EXT.includes(f.name.split('.').pop().toLowerCase()))return['받을 수 없는 파일 형식이에요. PDF로 바꾸거나 공유 링크를 내용에 적어 주세요.',$('ask-file')];
+  if(f&&f.size>MAX_MB*1048576)return[`파일이 ${MAX_MB}MB보다 커요. 공유 링크를 내용에 적어 주세요.`,$('ask-file')];
+  if(f&&!f.size)return['빈 파일이에요. 파일을 확인해 주세요.',$('ask-file')];
+  if(!el.agree.checked)return['개인정보 수집·이용에 동의해 주세요.',el.agree]};
+// text/plain 으로 보내야 구글 접수 주소가 받을 수 있음
+const post=async data=>{let last;
+  for(let i=0;i<3;i++){
+    if(i)await new Promise(r=>setTimeout(r,1500*i));
+    try{const r=await(await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})).json();
+      if(r.ok||!r.retry)return r;last=r}catch(e){last=null}
+  }
+  return last||{ok:false,msg:'인터넷 연결이 끊겼거나 접수가 안 되고 있어요.'}};
+const base64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>no(r.error);r.readAsDataURL(blob)});
+const sendFile=async f=>{let at=0,stuck=0;
+  while(true){
+    say(`파일을 보내고 있어요. ${Math.floor(at/f.size*100)}%`);
+    const r=await post({action:'chunk',id,offset:at,data:await base64(f.slice(at,at+CHUNK))});
+    if(!r.ok)return r;
+    if(r.done)return r;
+    if(r.next<=at&&++stuck>3)return{ok:false,msg:'파일이 더 보내지지 않아요.'};
+    at=r.next;
+  }};
+form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
+  const f=$('ask-file').files[0];
+  if(!received){const bad=check();if(bad){say(bad[0],true);bad[1].focus();return}}
+  busy=btn.disabled=true;say('보내고 있어요.');
+  let r;
+  try{
+    if(!received){
+      id=id||crypto.randomUUID();
+      r=await post({action:'send',id,who:el.who.value,kind:el.kind.value,name:el.name.value,email:el.email.value,body:el.body.value,website:el.website.value,agree:el.agree.checked,file:f?{name:f.name,size:f.size}:null});
+      if(r.ok){received=true;[...el].forEach(x=>{if(x!==btn)x.disabled=true})}
+    }
+    if(received)r=f?await sendFile(f):{ok:true};
+  }catch(err){r={ok:false,msg:'파일을 읽을 수 없어요.'}}
+  busy=btn.disabled=false;
+  if(r.ok){form.hidden=$('ask-or').hidden=true;$('ask-done').hidden=false;$('ask-done').focus();scrollTo(0,0);return}
+  if(received){btn.textContent='파일 다시 보내기';say(`내용은 접수됐지만 파일은 보내지 못했어요. ${r.msg} 다시 누르거나 파일만 메일로 보내 주세요.`,true)}
+  else say(`${r.msg} 적으신 내용은 그대로 있어요. 계속 안 되면 아래 메일로 보내 주세요.`,true);
+});
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
 }
 </script>
 </body></html>
