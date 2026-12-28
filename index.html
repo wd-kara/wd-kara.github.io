@@ -10,6 +10,7 @@
      앱 추가: #playground 의 <article class="app"> 복사, --app 은 그 앱의 대표색
      소식 추가: #news 의 <li> 를 맨 위에 복사. 사업자 정보: 등록 뒤 #company 의 주석 자리
      쪽지 폼: 아래 스크립트의 ENDPOINT(접수 주소), MAX_MB(첨부 크기, 접수 스크립트의 MAX_MB 와 같게)
+     쪽지 질문: 아래 스크립트의 TALK(문의 종류마다), COMMON(교재·웹·앱 개발 공통). 문장을 고치면 화면과 내용 칸에 함께 반영
      올리기: tools/build-company-site.sh -->
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#111;--sub:#5c5c5c;--hot:#e8431a}
@@ -53,6 +54,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
 .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pick span{display:flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #8a8a8a;border-radius:12px;font-weight:600}
+.more{display:grid;gap:30px}.more:empty{display:none}.more .pick span{padding:10px 18px;font-weight:500;line-height:1.45}
 .pick input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
 .pick input:focus-visible+span{outline:3px solid var(--hot);outline-offset:3px}
 .ask input[type=text],.ask input[type=email],.ask textarea{display:block;width:100%;min-height:52px;padding:12px 16px;border:1px solid #8a8a8a;border-radius:12px;background:#fff;color:inherit;font:inherit}
@@ -66,7 +68,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .ask button{min-height:58px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer}.ask button:disabled{background:#6b6b6b;cursor:default}
 .ask [role=status]{font-weight:600}.ask [role=status]:empty{display:none}.ask .bad{color:#c2330f}
 /* 넓은 화면: 선택은 왼쪽, 입력은 오른쪽 */
-@media(min-width:960px){.ask{max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);align-items:start}.ask .col:first-child{position:sticky;top:100px}.ask .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media(min-width:960px){.ask{max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);align-items:start}.ask .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media(max-width:959px){.ask .two{display:grid;gap:30px}}
 .trap{position:absolute;left:-9999px}
 .done h2{font-size:clamp(26px,4vw,40px)}.done{margin-top:clamp(28px,4vw,48px)}.done p{margin-top:12px}
@@ -144,13 +146,14 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
       <label><input type="checkbox" name="kind" value="앱 사용"><span>앱 사용</span></label>
       <label><input type="checkbox" name="kind" value="기타"><span>기타</span></label>
     </div></fieldset>
+    <div class="more" id="ask-more"></div>
     </div>
     <div class="col">
     <div class="two">
     <div><label class="q" for="ask-name" id="ask-name-q">이름 <small>(선택)</small></label><input type="text" id="ask-name" name="name" maxlength="80" autocomplete="name"></div>
     <div><label class="q" for="ask-email">답변 받을 이메일</label><input type="email" id="ask-email" name="email" maxlength="120" autocomplete="email" inputmode="email"></div>
     </div>
-    <div><label class="q" for="ask-body">내용</label><textarea id="ask-body" name="body" maxlength="5000"></textarea></div>
+    <div><label class="q" for="ask-body">내용 <small>고른 답이 여기에 적혀요. 고치거나 더 적어 주세요.</small></label><textarea id="ask-body" name="body" maxlength="5000"></textarea></div>
     <div><label class="q" for="ask-file">제안서 파일 <small>(선택)</small></label><input type="file" id="ask-file" aria-describedby="ask-file-hint"><p class="hint" id="ask-file-hint"></p></div>
     <div class="trap" aria-hidden="true"><label>비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div>
@@ -193,6 +196,41 @@ $('ask-file').accept=EXT.map(x=>'.'+x).join();
 $('ask-file-hint').textContent=`PDF, PPT, 워드, 한글, 엑셀, 이미지 파일 1개, ${MAX_MB}MB까지. 더 큰 파일은 공유 링크를 내용에 적어 주세요.`;
 const say=(t,bad)=>{msg.textContent=t;msg.className=bad?'bad':''};
 const kinds=()=>[...el.kind].filter(x=>x.checked).map(x=>x.value);
+// 질문. [질문, 고를 수 있는 답들]
+const TALK={
+  '제휴':['우리, 무엇을 같이 해 볼까요?',['같이 하면 재미있을 일이 떠올랐어요','우리 교재를 열공노트에 넣고 싶어요','아직 막연하지만 이야기부터 나누고 싶어요']],
+  '교재 제작':['교재는 지금 어디쯤 있나요?',['머릿속에는 있는데 종이에는 없어요','원고는 있는데 아직 책 모양이 아니에요','종이 교재를 앱에서도 풀게 하고 싶어요']],
+  '웹사이트 제작':['홈페이지에 서운한 점이 있나요?',['서운할 홈페이지가 아직 없어요','있는데 문의가 안 와요','있는데 보여 주기가 조금 부끄러워요']],
+  '앱 개발':['앱이 필요하다고 느낀 순간은요?',['아이디어는 있는데 만들 사람이 없을 때','엑셀로 버티다 한계가 왔을 때','작게 만들어 반응부터 보고 싶을 때']],
+  '광고':['누구에게 알리고 싶으세요?',['시험을 준비하는 분','아이를 키우는 부모님','학원과 선생님']],
+  '앱 사용':['열공노트가 속을 썩이나요?',['네, 뭔가 안 돼요','아니요, 쓰는 법이 궁금해요','이런 기능이 있으면 좋겠어요']],
+  '기타':['어느 칸에도 안 맞는 이야기인가요?',['네, 그래서 여기를 눌렀어요','그냥 응원하고 싶었어요']]};
+const COMMON={ // 하나씩만 고를 수 있음
+  '준비':['준비는 얼마나 됐나요?',['마음의 준비만 됐어요','메모와 자료가 조금 있어요','바로 시작할 수 있어요']],
+  '일정':['언제쯤이면 좋을까요?',['어제였으면 좋겠어요 (급해요)','한두 달 안이면 좋겠어요','천천히 같이 정하고 싶어요']]};
+const PROJECT=['교재 제작','웹사이트 제작','앱 개발'];
+// 고른 답은 내용 칸에 한 줄씩. 직접 쓴 글과 고친 줄은 건드리지 않음
+const line=x=>`· ${x.dataset.tag}: ${x.value}`;
+const write=(add,remove)=>{let t=el.body.value.split('\n');
+  const at=remove?t.indexOf(remove):-1;
+  if(at>=0)t.splice(at,1,...(add?[add]:[]));
+  else if(add){let last=-1;t.forEach((x,i)=>{if(x.startsWith('· '))last=i});
+    if(last>=0)t.splice(last+1,0,add);else t=[add,'',...(el.body.value?t:[''])]}
+  el.body.value=t.some(x=>x.trim())?t.join('\n'):''};
+const more=$('ask-more');
+const ask=(tag,[q,answers],one)=>{const f=document.createElement('fieldset');f.dataset.tag=tag;
+  f.innerHTML='<legend></legend><div class="pick"></div>';f.firstChild.textContent=q;
+  answers.forEach(a=>{const l=document.createElement('label'),x=document.createElement('input'),t=document.createElement('span');
+    x.type='checkbox';x.value=t.textContent=a;x.dataset.tag=tag;l.append(x,t);f.lastChild.append(l);
+    x.addEventListener('change',()=>{const old=one&&x.checked&&[...f.querySelectorAll('input')].find(y=>y!==x&&y.checked);
+      if(old)old.checked=false;
+      x.checked?write(line(x),old&&line(old)):write('',line(x))})});
+  return f};
+const talk=()=>{const on=kinds(),want=[...on.map(k=>[k,TALK[k]]),...(on.some(k=>PROJECT.includes(k))?Object.entries(COMMON):[])];
+  const now=new Map([...more.children].map(f=>[f.dataset.tag,f]));
+  now.forEach((f,tag)=>{if(!want.some(w=>w[0]===tag)){f.querySelectorAll('input:checked').forEach(x=>write('',line(x)));f.remove()}});
+  want.forEach(([tag,data],i)=>{const f=now.get(tag)||ask(tag,data,tag in COMMON);if(more.children[i]!==f)more.insertBefore(f,more.children[i]||null)})};
+el.kind.forEach(x=>x.addEventListener('change',talk));talk();
 const company=()=>el.who.value!=='개인';
 const label=()=>{$('ask-name-q').innerHTML=company()?'회사와 담당자 이름':'이름 <small>(선택)</small>'};
 el.who.forEach(r=>r.addEventListener('change',label));label();
@@ -201,6 +239,7 @@ const check=()=>{const f=$('ask-file').files[0];
   if(company()&&!el.name.value.trim())return['회사와 담당자 이름을 적어 주세요.',$('ask-name')];
   if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(el.email.value.trim()))return['답변 받을 이메일 주소를 확인해 주세요.',el.email];
   if(!el.body.value.trim())return['내용을 적어 주세요.',el.body];
+  if(el.body.value.length>5000)return['내용이 너무 길어요. 5,000자까지 보낼 수 있어요.',el.body];
   if(f&&!EXT.includes(f.name.split('.').pop().toLowerCase()))return['받을 수 없는 파일 형식이에요. PDF로 바꾸거나 공유 링크를 내용에 적어 주세요.',$('ask-file')];
   if(f&&f.size>MAX_MB*1048576)return[`파일이 ${MAX_MB}MB보다 커요. 공유 링크를 내용에 적어 주세요.`,$('ask-file')];
   if(f&&!f.size)return['빈 파일이에요. 파일을 확인해 주세요.',$('ask-file')];
