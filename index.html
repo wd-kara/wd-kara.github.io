@@ -185,7 +185,7 @@ const show=()=>{const v=views.find(x=>'#'+x.id===location.hash)||views[0];
 addEventListener('hashchange',show);show();
 }
 { // 쪽지 폼. ENDPOINT 가 비어 있으면 폼 대신 메일 주소만 보입니다.
-const ENDPOINT='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyT2h4ZSE1aBz6drbzxz-y5TEncWc9V0WMqV8ZHJEnqDNW_esNXPEf5u4B4o3BsbBWFaQ/exec';
 const MAX_MB=30;
 const EXT=['pdf','ppt','pptx','doc','docx','hwp','hwpx','xls','xlsx','jpg','jpeg','png'];
 const CHUNK=6*1024*1024; // 256KB의 배수여야 함
